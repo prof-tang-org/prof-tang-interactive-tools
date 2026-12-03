@@ -556,6 +556,7 @@ function renderGroup(values, containerId, cols = 5) {
     values.forEach(value => {
         const div = document.createElement('div');
         div.classList.add('value-container');
+        if (value.order !== undefined) div.style.order = value.order; // display position only; calculation order is unchanged
 
         const lab = document.createElement('div');
         lab.className = 'lab';

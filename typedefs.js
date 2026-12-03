@@ -94,6 +94,7 @@
  * @property {string} [display] - Optional display template string interpolating {value} and variable IDs (e.g. "{value} < 2e+5, laminar flow")
  * @property {string} [key] - Reference ID of the input dropdown parameter used for indexing map arrays (required for 'map' type)
  * @property {number | string} [decimals] - Optional number of decimal places or conditional JS expression
+ * @property {number} [order] - Display position in the outputs grid (CSS order); outputs without it count as 0
  */
 
 /**

@@ -36,8 +36,8 @@ const pageData = {
                 { "symbol": "$M$", "definition": "molar mass" },
                 { "symbol": "$c_v$", "definition": "constant-volume specific heat" },
                 { "symbol": "$c_p$", "definition": "constant-pressure specific heat" },
-                { "symbol": "subscript 1", "definition": "state 1" },
-                { "symbol": "subscript 2", "definition": "state 2" }
+                { "symbol": "subscript 1", "definition": "State 1" },
+                { "symbol": "subscript 2", "definition": "State 2" }
             ]
         }
     ],
@@ -162,6 +162,7 @@ const pageData = {
             {
                 "id": "ds",
                 "text": "$s_2 - s_1$ [kJ/(kg·K)]",
+                "order": -1,
                 "type": "calculation",
                 "value": "spec == 'p' ? (cp * log(T2 / T1) - R / 1000 * log(p2 / p1)) : (cv * log(T2 / T1) + R / 1000 * log(v2 / v1))"
             }

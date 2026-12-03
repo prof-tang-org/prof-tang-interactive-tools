@@ -350,6 +350,7 @@ Dynamically updated outputs rendered under `#outputs`.
     * `value` (Array): An array of values ordered to match the index of the selected dropdown option.
 * `decimals` (Number | String, optional): Decimal precision (integer or conditional JS expression string).
 * `display` (String, optional): String template with `{value}` and `{variable_id}` placeholders to format output display.
+* `order` (Number, optional): Display position in the outputs grid (CSS `order`); outputs without it count as 0, so `-1` moves an output to the top. Only changes where it is shown, not the calculation order. Swap outputs always come first otherwise. See `me200/6.21-eq.js`.
 
 #### 4. Python Calculation Engine (`pythonScript`)
 Allows a topic configuration to delegate all or part of its mathematical/thermodynamic calculations to a Python script executed in Pyodide.

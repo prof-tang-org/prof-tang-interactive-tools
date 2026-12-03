@@ -64,7 +64,7 @@ const pageData = {
                 "min": 0.1,
                 "max": 1,
                 "step": 0.01,
-                "initialValue": 0.4
+                "initialValue": 0.3
             },
             {
                 "type": "swap",
