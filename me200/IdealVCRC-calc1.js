@@ -110,13 +110,13 @@ export function calculate_cycle(inputs) {
         h4
     };
 
-    const w_in = h2 - h1;
+    const w_cp = h2 - h1;
     const q_in = h1 - h4;
     Object.assign(result, {
-        w_in,
+        w_cp,
         q_in,
         q_out: h2 - h3,
-        cop: q_in / w_in,
+        cop: q_in / w_cp,
         cop_carnot: (T1 + 273.15) / (T3 - T1),
         p_ratio: P2 / P1,
         x4: window.PropsSI('Q', 'P', P4 * 1000, 'H', h4 * 1000, fluid)

@@ -28,8 +28,8 @@ const pageData = {
             "content": [
                 "q_{\\text{in}} = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{m}} = h_1 - h_4",
                 "q_{\\text{out}} = \\frac{\\dot{Q}_{\\text{out}}}{\\dot{m}} = h_2 - h_3",
-                "w_{\\text{in}} = \\frac{\\dot{W}_{\\text{in}}}{\\dot{m}} = h_2 - h_1",
-                "\\text{COP}_R = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{W}_{\\text{in}}} = \\frac{\\dot{Q}_{\\text{in}}/\\dot{m}}{\\dot{W}_{\\text{in}}/\\dot{m}} = \\frac{h_1 - h_4}{h_2 - h_1}"
+                "w_{\\text{cp}} = \\frac{\\dot{W}_{\\text{cp}}}{\\dot{m}} = h_2 - h_1",
+                "\\text{COP}_R = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{W}_{\\text{cp}}} = \\frac{\\dot{Q}_{\\text{in}}/\\dot{m}}{\\dot{W}_{\\text{cp}}/\\dot{m}} = \\frac{h_1 - h_4}{h_2 - h_1}"
             ]
         },
         {
@@ -60,11 +60,11 @@ const pageData = {
                     "definition": "specific condenser heat rejection"
                 },
                 {
-                    "symbol": "$\\dot{W}_{\\text{in}}$",
+                    "symbol": "$\\dot{W}_{\\text{cp}}$",
                     "definition": "compressor work input"
                 },
                 {
-                    "symbol": "$w_{\\text{in}}$",
+                    "symbol": "$w_{\\text{cp}}$",
                     "definition": "specific compressor work input"
                 },
                 {
@@ -141,8 +141,8 @@ const pageData = {
                 "decimals": 2
             },
             {
-                "id": "w_in",
-                "text": "Specific Compressor Work, $w_{\\text{in}}$ [kJ/kg]",
+                "id": "w_cp",
+                "text": "Specific Compressor Work, $w_{\\text{cp}}$ [kJ/kg]",
                 "decimals": 2
             },
             {

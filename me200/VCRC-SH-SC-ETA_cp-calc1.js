@@ -116,13 +116,13 @@ export function calculate_cycle(inputs) {
         result[`h${state}`] = enthalpies[index];
     });
 
-    const w_in = h_2 - h_1;
+    const w_cp = h_2 - h_1;
     const q_in = h_1 - h_4;
     Object.assign(result, {
-        w_in,
+        w_cp,
         q_in,
         q_out: h_2 - h_3,
-        cop: q_in / w_in,
+        cop: q_in / w_cp,
         cop_carnot: (T_evap + 273.15) / (T_cond - T_evap),
         p_ratio: P_2 / P_1,
         eta_cp,
