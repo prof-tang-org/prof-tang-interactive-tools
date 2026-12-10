@@ -305,20 +305,34 @@ html {
   /* padding: 0.625rem 0.75rem; */
 }
 
-.value-group .value-container {
+.value-group .value-container,
+#controls .value-container {
   display: flex;
   flex-direction: column;
   /* justify-content: space-between */
 }
 
-.value-group .lab {
+#controls .value-container {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.value-group .lab,
+#controls .value-container .lab {
   font-size: 1rem;
   color: #555;
   line-height: 1;
   margin-bottom: .2rem;
 }
 
-.value-group .val {
+#controls .value-container .lab {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.value-group .val,
+#controls .value-container .val {
   font-size: 1rem;
   font-weight: 600;
 }

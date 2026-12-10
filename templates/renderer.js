@@ -440,6 +440,14 @@ function renderControls(inputs) {
                 note.textContent = input.notes;
                 wrapper.appendChild(note);
             }
+        } else if (input.type === 'display') {
+            wrapper.classList.add('value-container');
+            label.classList.add('lab');
+            const value = document.createElement('div');
+            value.className = 'val';
+            value.id = `input_${input.id}`;
+            value.textContent = '—';
+            wrapper.appendChild(value);
         } else if (input.type === 'number') {
             const num = document.createElement('input');
             num.type = 'number';
@@ -834,6 +842,29 @@ function formatInputLabel(val, input) {
     return formatNumber(val);
 }
 
+function calculateDisplayInputs(state, pageData, updateDisplay = false) {
+    const inputs = pageData.inputOutput && pageData.inputOutput.inputs;
+    if (!Array.isArray(inputs)) return;
+
+    inputs.forEach(input => {
+        if (input.type !== 'display') return;
+
+        const val = evaluateFormula(input.value, state);
+        state[input.id] = val;
+
+        if (updateDisplay) {
+            const el = document.getElementById(`input_${input.id}`);
+            if (el) {
+                if (typeof val === 'number' && input.notation === 'scientific') {
+                    const [mantissa, exponent] = val.toExponential(input.decimals).split('e');
+                    el.textContent = `${mantissa.replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '')}e${exponent}`;
+                } else {
+                    el.textContent = typeof val === 'number' ? formatNumber(val, input.decimals) : String(val ?? '');
+                }
+            }
+        }
+    });
+}
 
 function setupCalculationEngine(pageData) {
     const controlsContainer = document.getElementById('controls');
@@ -856,7 +887,7 @@ function setupCalculationEngine(pageData) {
                         state[input.id] = isNaN(parsedVal) ? el.value : parsedVal;
                     }
                     dropdownIndices[input.id] = findChoiceIndex(input.choices, el.value);
-                } else {
+                } else if (input.type !== 'display') {
                     state[input.id] = parseFloat(el.value);
                 }
             }
@@ -972,6 +1003,8 @@ function setupCalculationEngine(pageData) {
                 }
             });
         }
+
+        calculateDisplayInputs(state, pageData, true);
 
         // Execute the configured calculation engine if present.
         let calculationOutputs = null;
@@ -1798,6 +1831,7 @@ function getCustomRenderFunction(plotConfig) {
 function _calculateState(baseState, xVal, plotConfig, pageData) {
     const tempState = { ...baseState };
     tempState[plotConfig.x] = xVal;
+    calculateDisplayInputs(tempState, pageData);
 
     let calculationOutputs = null;
     if (pageData.inputOutput && pageData.inputOutput.javascriptScript) {
@@ -2733,6 +2767,7 @@ function drawReferenceLines(plotCtx) {
         const cacheKeyObj = {
             plotY: plotConfig.y,
             refText: refSetting.text,
+            referenceXRange: plotConfig.referenceXRange,
             inputs: {}
         };
         pageData.inputOutput.inputs.forEach(input => {
@@ -2746,7 +2781,11 @@ function drawReferenceLines(plotCtx) {
         if (referenceCurveCache.has(cacheKey)) {
             refData = referenceCurveCache.get(cacheKey);
         } else {
-            const valsToUse = xVals || accessibleVals;
+            let valsToUse = xVals || accessibleVals;
+            if (Array.isArray(plotConfig.referenceXRange) && plotConfig.referenceXRange.length === 2) {
+                const [min, max] = plotConfig.referenceXRange;
+                valsToUse = valsToUse.filter(v => v >= min && v <= max);
+            }
             refData = valsToUse.map(v => getPoint(v, refState));
             referenceCurveCache.set(cacheKey, refData);
         }
@@ -2768,10 +2807,14 @@ function drawReferenceLines(plotCtx) {
             return refVal === stateVal;
         });
 
-        const shouldHideRefLabel = isMatched && plotConfig.activeLabel;
+        const useActiveReferenceLabel = isMatched
+            && plotConfig.activeLabel
+            && typeof plotConfig.activeLabel === 'object'
+            && plotConfig.activeLabel.position === 'reference';
+        const shouldHideRefLabel = isMatched && plotConfig.activeLabel && !useActiveReferenceLabel;
 
         if (!shouldHideRefLabel && refSetting.text) {
-            positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx);
+            positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx, useActiveReferenceLabel);
         }
     });
 
@@ -2780,7 +2823,7 @@ function drawReferenceLines(plotCtx) {
     }
 }
 
-function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx) {
+function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx, isActive = false) {
     const { svg, ih, iw, scale, plot_x_offset, plot_y_offset } = plotCtx;
 
     if (refSetting.labelPosition === 'above' || refSetting.labelPosition === 'below') {
@@ -2828,7 +2871,8 @@ function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx) {
 
             const refDiv = fo.append('xhtml:div')
                 .style('font-size', `${.875 * scale}rem`)
-                .style('color', 'gray')
+                .style('color', isActive ? '#0075ff' : 'gray')
+                .style('font-weight', isActive ? 'bold' : null)
                 .style('text-align', 'center')
                 .style('width', '100%');
 
@@ -2842,7 +2886,6 @@ function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx) {
             }
         }
     } else {
-        // Standard right-edge label (handled via overlap resolution)
         let lastPoint = null;
         for (let i = refData.length - 1; i >= 0; i--) {
             if (refData[i] && !isNaN(refData[i][1])) {
@@ -2855,7 +2898,8 @@ function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx) {
             labelsToDraw.push({
                 refSetting,
                 lastPoint,
-                y: lastPoint[1]
+                y: lastPoint[1],
+                isActive
             });
         }
     }
@@ -2911,7 +2955,8 @@ function resolveLabelOverlaps(labelsToDraw, plotCtx) {
 
         const refDiv = fo.append('xhtml:div')
             .style('font-size', `${.875 * scale}rem`)
-            .style('color', 'gray')
+            .style('color', l.isActive ? '#0075ff' : 'gray')
+            .style('font-weight', l.isActive ? 'bold' : null)
             .style('text-align', l.refSetting.at ? 'center' : null);
         const refText = l.refSetting.text;
         if (mathjaxCache.has(refText)) {
@@ -2930,6 +2975,7 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
 
     // activeLabel is either a text string or { text, offset, at }
     const labelDef = typeof plotConfig.activeLabel === 'object' ? plotConfig.activeLabel : { text: plotConfig.activeLabel };
+    if (labelDef.position === 'reference') return;
     if (!labelDef.text) return;
 
     let activeText = labelDef.text;
@@ -2943,14 +2989,15 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
         return val !== undefined ? val : '';
     });
 
-    // Anchor at 75% of the plot's width from left to right, offset 18px up.
+    // Anchor at the curve's right end or 75% across the plot, offset 18px up.
     const activeData = solidData.length > 0 ? solidData : dottedData;
+    const isRightEdge = labelDef.position === 'right';
     const targetX = plot_x_offset + iw * 0.75;
     let anchorPoint = null;
     let bestDist = Infinity;
     activeData.forEach(pt => {
         if (pt && !isNaN(pt[0]) && !isNaN(pt[1]) && pt[1] >= plot_y_offset && pt[1] <= (plot_y_offset + ih)) {
-            const dist = Math.abs(pt[0] - targetX);
+            const dist = isRightEdge ? -pt[0] : Math.abs(pt[0] - targetX);
             if (dist < bestDist) {
                 bestDist = dist;
                 anchorPoint = pt;
@@ -2965,7 +3012,9 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
 
         const centerY = anchorPoint[1] - verticalOffset;
 
-        let foX = anchorPoint[0] - foWidth / 2;
+        let foX = isRightEdge
+            ? anchorPoint[0] - foWidth - 5 * scale
+            : anchorPoint[0] - foWidth / 2;
         let foY = centerY - foHeight / 2;
 
         const minYBound = plot_y_offset;
@@ -2985,7 +3034,7 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
             .style('font-size', `${.875 * scale}rem`)
             .style('font-weight', 'bold')
             .style('color', '#0075ff')
-            .style('text-align', 'center')
+            .style('text-align', isRightEdge ? 'right' : 'center')
             .style('width', '100%');
 
         if (mathjaxCache.has(activeText)) {

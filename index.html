@@ -268,8 +268,8 @@
       <div class="header-row">
         <div>
           <h1 style="margin:0">Thermofluid Learn</h1>
-          <p class="subtitle">Explore the core equations of undergraduate thermal fluid courses through interactive
-            simulations and dynamic visualizations.<br>Developed by Prof. Ke Tang with the assistance of Aarav Shah.</p>
+          <p class="subtitle">Explore the core equations of undergraduate thermofluid courses through interactive
+            simulations and dynamic visualizations.<br>Developed by Prof. Ke Tang with the assistance of Aarav Shah, Jerry Zhang, and Abraham Palmer.</p>
         </div>
         <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="#how" aria-label="How to use">How to use ↓</a>
@@ -617,6 +617,7 @@
                 <p class="muted">Have an idea to add or something to fix? I’d love to hear it.</p>
                 <p><a class="btn primary" href="./feedback.html" target="_blank" rel="noopener">Give feedback</a></p>
               </div>
+              <!--
               <div class="info-card">
                 <h3>About this project</h3>
                 <p class="muted">
@@ -626,6 +627,7 @@
                     me</a>.
                 </p>
               </div>
+              -->
             </section>
 
           </div>
@@ -653,6 +655,10 @@
                   <div class="thumb"><img src="assets/me200/3.1-eq.png" alt=""></div>
                   <h3>Properties of Water in the Liquid-Vapor Two-Phase Region</h3>
                 </a>
+                <a class="sim-card" href="./templates/eq_plot-io.html?course=me200&topic=3.32-eq">
+                  <div class="thumb"><img src="assets/me200/3.32-eq.png" alt=""></div>
+                  <h3>Equation of State for Ideal Gases</h3>
+                </a>
                 <a class="sim-card" href="./templates/eq_plot-io.html?course=me200&topic=3.A-eq">
                   <div class="thumb"><img src="assets/me200/3.A-eq.png" alt=""></div>
                   <h3>Isothermal Processes of Ideal Gases</h3>
@@ -665,9 +671,9 @@
                   <div class="thumb"><img src="assets/me200/3.C-eq.png" alt=""></div>
                   <h3>Isochoric Processes of Ideal Gases</h3>
                 </a>
-                <a class="sim-card" href="./templates/eq_plot-io.html?course=me200&topic=3.32-eq">
-                  <div class="thumb"><img src="assets/me200/3.32-eq.png" alt=""></div>
-                  <h3>Equation of State for Ideal Gases</h3>
+                <a class="sim-card" href="./templates/eq_plot-io.html?course=me200&topic=3.48-eq">
+                  <div class="thumb"><img src="assets/me200/3.48-eq.png" alt=""></div>
+                  <h3>Specific Heats of Ideal Gases</h3>
                 </a>
               </div>
             </div>
@@ -927,6 +933,7 @@
         me200: document.getElementById('course-me200'),
         me320: document.getElementById('course-me320'),
       };
+      const courseInfoCards = document.getElementById('how');
 
       function moveInkTo(el, instant = false) {
         const rBar = bar.getBoundingClientRect();
@@ -948,6 +955,9 @@
         Object.keys(sections).forEach(k => {
           sections[k].hidden = (k !== key);
         });
+
+        const courseContent = sections[key].querySelector('.course-layout > div');
+        if (courseContent) courseContent.appendChild(courseInfoCards);
 
         if (instant) {
           tabs.forEach(t => t.style.transition = 'none');
