@@ -137,6 +137,8 @@
  * @property {'above' | 'below'} [labelPosition] - Direction to render label text relative to the reference curve within the plot (if set, overrides default right-aligned labels)
  * @property {LabelOffset} [offset] - Nudges the label from its default position, in on-screen pixels
  * @property {LabelAt} [at] - Places the label's center at this point, in axis units (overrides offset and labelPosition)
+ * @property {string} [stroke] - Reference curve stroke color
+ * @property {string} [lineDash] - SVG dash pattern for the reference curve
  */
 
 /**
@@ -168,6 +170,7 @@
  * @property {number} [offsetX] - Custom X pixel offset overriding location
  * @property {number} [offsetY] - Custom Y pixel offset overriding location
  * @property {string} [color] - Text color for the point label
+ * @property {{x: number | string, y: number | string}} [at] - Places the label center at this point in axis units
  */
 
 /**

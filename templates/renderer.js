@@ -2516,12 +2516,12 @@ function injectPlots(state, pageData) {
                     }
                 }
 
-                // Draw reference lines and labels
-                drawReferenceLines(plotCtx);
-
                 // Active curve label
                 drawActiveLabel(solidData, dottedData, plotCtx);
             }
+
+            // Reference curves are independent of the main curve rendering mode.
+            drawReferenceLines(plotCtx);
 
             // Mode 'overlay' / 'override': execute custom renderer
             if (customRenderFn && (mode === 'overlay' || mode === 'override')) {
@@ -2719,7 +2719,7 @@ function injectPlots(state, pageData) {
 // ---------------------------------------------------------
 
 // Keys on a reference setting that describe its label rather than the curve's variables
-const REFERENCE_LABEL_KEYS = ['text', 'labelPosition', 'offset', 'at'];
+const REFERENCE_LABEL_KEYS = ['text', 'labelPosition', 'offset', 'at', 'stroke', 'lineDash'];
 
 function hasManualLabelPlacement(labelDef) {
     return !!(labelDef && typeof labelDef === 'object' && (labelDef.at || labelDef.offset));
@@ -2792,9 +2792,9 @@ function drawReferenceLines(plotCtx) {
 
         svg.append('path').attr('class', 'curve-reference')
             .attr('clip-path', `url(#${clipId})`)
-            .style('stroke-dasharray', '4 4')
+            .style('stroke-dasharray', refSetting.lineDash || '4 4')
             .style('opacity', '0.6')
-            .style('stroke', 'gray')
+            .style('stroke', refSetting.stroke || 'gray')
             .style('fill', 'none')
             .attr('d', d3.line().defined(d => d && !isNaN(d[1]) && d[1] >= plot_y_offset && d[1] <= plot_y_offset + ih)(refData));
 
@@ -2871,7 +2871,7 @@ function positionReferenceLabel(refSetting, refData, labelsToDraw, plotCtx, isAc
 
             const refDiv = fo.append('xhtml:div')
                 .style('font-size', `${.875 * scale}rem`)
-                .style('color', isActive ? '#0075ff' : 'gray')
+                .style('color', isActive ? '#0075ff' : (refSetting.stroke || 'gray'))
                 .style('font-weight', isActive ? 'bold' : null)
                 .style('text-align', 'center')
                 .style('width', '100%');
@@ -2955,7 +2955,7 @@ function resolveLabelOverlaps(labelsToDraw, plotCtx) {
 
         const refDiv = fo.append('xhtml:div')
             .style('font-size', `${.875 * scale}rem`)
-            .style('color', l.isActive ? '#0075ff' : 'gray')
+            .style('color', l.isActive ? '#0075ff' : (l.refSetting.stroke || 'gray'))
             .style('font-weight', l.isActive ? 'bold' : null)
             .style('text-align', l.refSetting.at ? 'center' : null);
         const refText = l.refSetting.text;
@@ -3008,14 +3008,15 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
     if (anchorPoint) {
         const foWidth = 150 * scale;
         const foHeight = 22 * scale;
-        const verticalOffset = 18 * scale;
-
+        const verticalOffset = isRightEdge ? 0 : 18 * scale;
         const centerY = anchorPoint[1] - verticalOffset;
 
         let foX = isRightEdge
-            ? anchorPoint[0] - foWidth - 5 * scale
+            ? anchorPoint[0] + 5 * scale
             : anchorPoint[0] - foWidth / 2;
-        let foY = centerY - foHeight / 2;
+        let foY = isRightEdge
+            ? anchorPoint[1] - foHeight / 2
+            : centerY - foHeight / 2;
 
         const minYBound = plot_y_offset;
         const maxYBound = plot_y_offset + ih - foHeight;
@@ -3034,7 +3035,7 @@ function drawActiveLabel(solidData, dottedData, plotCtx) {
             .style('font-size', `${.875 * scale}rem`)
             .style('font-weight', 'bold')
             .style('color', '#0075ff')
-            .style('text-align', isRightEdge ? 'right' : 'center')
+            .style('text-align', isRightEdge ? 'left' : 'center')
             .style('width', '100%');
 
         if (mathjaxCache.has(activeText)) {
@@ -3180,6 +3181,7 @@ function drawPlotPoints(plotCtx) {
         let location = 'top';
         let customOffsetX = undefined;
         let customOffsetY = undefined;
+        let labelAt = undefined;
         let labelColor = pointColors[p.originalIndex] || defaultStrokeColor;
 
         if (typeof labelDef === 'string') {
@@ -3190,6 +3192,7 @@ function drawPlotPoints(plotCtx) {
 
             customOffsetX = labelDef.offsetX !== undefined ? labelDef.offsetX : (labelDef['offset x'] !== undefined ? labelDef['offset x'] : labelDef.xOffset);
             customOffsetY = labelDef.offsetY !== undefined ? labelDef.offsetY : (labelDef['offset y'] !== undefined ? labelDef['offset y'] : labelDef.yOffset);
+            labelAt = labelDef.at;
 
             if (labelDef.color) labelColor = labelDef.color;
         }
@@ -3280,11 +3283,26 @@ function drawPlotPoints(plotCtx) {
         const foWidth = 100 * scale;
         const foHeight = 26 * scale;
 
-        let foX = p.px + finalDx;
+        let labelPx = p.px;
+        let labelPy = p.py;
+        if (labelAt && labelAt.x !== undefined && labelAt.y !== undefined) {
+            const atX = typeof labelAt.x === 'string' ? evaluateFormula(labelAt.x, state, customScope) : labelAt.x;
+            const atY = typeof labelAt.y === 'string' ? evaluateFormula(labelAt.y, state, customScope) : labelAt.y;
+            if (Number.isFinite(Number(atX)) && Number.isFinite(Number(atY))) {
+                labelPx = x(Number(atX));
+                labelPy = y(Number(atY));
+                finalDx = 0;
+                finalDy = 0;
+                textAnchor = 'center';
+                align = 'middle';
+            }
+        }
+
+        let foX = labelPx + finalDx;
         if (textAnchor === 'center') foX -= foWidth / 2;
         else if (textAnchor === 'right') foX -= foWidth;
 
-        let foY = p.py + finalDy;
+        let foY = labelPy + finalDy;
         if (align === 'middle') foY -= foHeight / 2;
         else if (align === 'bottom') foY -= foHeight;
 
@@ -3329,7 +3347,7 @@ function drawPlotPoints(plotCtx) {
                 const matrix = fo.node().getScreenCTM();
                 if (!matrix) return;
                 const width = node.getBoundingClientRect().width / Math.hypot(matrix.a, matrix.b);
-                let naturalX = p.px + finalDx;
+                let naturalX = labelPx + finalDx;
                 if (textAnchor === 'center') naturalX -= width / 2;
                 else if (textAnchor === 'right') naturalX -= width;
                 const { plot_x_offset, iw } = plotCtx;
