@@ -213,6 +213,6 @@ const pageData = {
             ]
         ],
         // "text": "Each plot shows the curves for Air, CO₂, H₂, and He. The blue dot marks the selected gas at the input temperature.",
-        "text": "Source: M.J. Moran, H.N. Shapiro, D.D. Boettner, and C. M. Bailey, Fundamentals of Engineering Thermodynamics, 9th Edition, Wiley, 2018."
+        "text": "Source: M.J. Moran, H.N. Shapiro, D.D. Boettner, and C. M. Bailey, Fundamentals of Engineering Thermodynamics, 9th Edition, Wiley, 2018. The coefficients in the equation for $\\frac{\\bar c_p}{\\bar R}$ were developed for the temperature range 300-1000 K."
     }
 };
