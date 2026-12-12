@@ -1009,9 +1009,9 @@
       tabs.forEach(t => t.addEventListener('click', () => showCourse(t.dataset.tab)));
       window.addEventListener('resize', () => moveInkTo(bar.querySelector('.tab.is-active') || tabs[0], true));
 
-      let initKey = 'me310';
+      let initKey = 'me200';
       try { initKey = localStorage.getItem('active_course') || 'me310'; } catch (e) { }
-      if (!sections[initKey]) initKey = 'me310';
+      if (!sections[initKey]) initKey = 'me200';
 
       // Delay initialization slightly to let layout settle for ink movement
       requestAnimationFrame(() => showCourse(initKey, true));

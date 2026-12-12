@@ -35,9 +35,9 @@ const pageData = {
         {
             "type": "symbols",
             "content": [
-                { "symbol": "$T_0$", "definition": "initial temperature of the metal piece" },
-                { "symbol": "$T(t)$", "definition": "temperature of the metal piece at time $t$" },
-                { "symbol": "$\\dot{Q}$", "definition": "heating power of the heater" },
+                { "symbol": "$T$", "definition": "temperature of the metal piece" },
+                { "symbol": "$T_0$", "definition": "initial temperature of the metal piece" },                
+                { "symbol": "$\\dot{Q}$", "definition": "heating power" },
                 { "symbol": "$m$", "definition": "mass of the metal piece" },
                 { "symbol": "$c$", "definition": "specific heat of the metal piece" },
                 { "symbol": "$t$", "definition": "time" },

@@ -36,6 +36,7 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "One-dimensional steady-state conduction in the x direction through a plane wall",
+                "Constant thermal conductivity",
                 "No internal heat generation"
             ]
         },

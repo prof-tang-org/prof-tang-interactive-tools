@@ -8,7 +8,7 @@ const pageData = {
                 "mobile": "100%"
             },
             {
-                "desktop": "0.7fr 1.4fr",
+                "desktop": "0.6fr 1.4fr",
                 "mobile": "100%"
             }
 
@@ -20,7 +20,7 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "A fluid with a uniform bulk temperature flows over a surface maintained at a uniform temperature steadily.",
-                "The convection heat transfer coefficient is constant."
+                "Constant convection heat transfer coefficient"
             ]
         },
         {
@@ -53,6 +53,7 @@ const pageData = {
                 "value": 300
             }
         ],
+        // "inputColumns": 3,
         "inputs": [
             {
                 "type": "slider",
@@ -82,6 +83,7 @@ const pageData = {
                 "initialValue": 325
             }
         ],
+        //"outputColumns": 1,
         "outputs": [
             {
                 "id": "Q",
@@ -137,6 +139,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{conv}}$ change."
+        // "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{conv}}$ change."
     }
 };

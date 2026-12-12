@@ -127,6 +127,7 @@ const pageData = {
                 "initialValue": 0.15
             }
         ],
+        "outputColumns": 3,
         "outputs": [
             {
                 "id": "M",
@@ -164,8 +165,7 @@ const pageData = {
                 "type": "calculation",
                 "value": "abs(n - 1.0) < 1e-4 ? (p1 * V1 * log(V2 / V1)) : (p1 * V1 * (pow(V1 / V2, n - 1) - 1) / (1 - n))"
             }
-        ],
-        "outputColumns": 3,
+        ],        
     
     },
     "plots": {

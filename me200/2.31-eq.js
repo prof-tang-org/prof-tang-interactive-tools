@@ -18,7 +18,10 @@ const pageData = {
     "equationElements": [
         {
             "type": "assumptions",
-            "content": ["One-dimensional heat transfer through a plane wall."]
+            "content": [
+                "One-dimensional steady-state conduction in the $x$ direction through a plane wall",
+                "Constant thermal conductivity"
+            ]
         },
         {
             "type": "header",
