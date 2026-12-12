@@ -223,7 +223,7 @@
  * @property {number} [plotColumns] - Number of plot columns per row (e.g. 2) * @property {string[]} [customScripts] - List of external custom plot scripts to load
  * @property {Array<string | string[]>} [customScriptFunctions] - List of expected function names exported by custom scripts (validated on load)
  * @property {PlotSetting[]} settings - List of active interactive charts to plot side-by-side
- * @property {string} text - Instructive annotation text shown below the chart container
+ * @property {string | string[]} text - Instructive annotation text shown below the chart container; arrays render as separate paragraphs
  */
 
 /**

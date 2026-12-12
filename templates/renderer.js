@@ -2681,7 +2681,13 @@ function injectPlots(state, pageData) {
 
     const plotNote = document.getElementById("plot-note");
     const noteText = pageData.plots.text;
-    if (mathjaxCache.has(noteText)) {
+    if (Array.isArray(noteText)) {
+        plotNote.innerHTML = noteText
+            .map(text => `<p>${parseText(text)}</p>`)
+            .join('');
+        plotNote.classList.add('needs-typeset');
+        plotNote.setAttribute('data-raw-text', JSON.stringify(noteText));
+    } else if (mathjaxCache.has(noteText)) {
         plotNote.innerHTML = mathjaxCache.get(noteText);
     } else {
         plotNote.innerHTML = parseText(noteText);
