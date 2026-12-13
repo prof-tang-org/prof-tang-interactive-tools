@@ -187,7 +187,7 @@ const pageData = {
         ],
         "outputColumns": 4,
         "note": {
-            "text": "The value -1 for $x_2$ means that the quality is not defined for a single-phase fluid."
+            "text": "A value of -1 for $x_2$ indicates that the fluid is single-phase and quality is not defined."
         }
     },
     "plots": {
