@@ -20,7 +20,7 @@ const pageData = {
                 "Steady-state operation",
                 "One-dimensional flow",
                 "Negligible heat transfer",
-                "No work",
+                "$\\dot{W}_{cv}=0$",
                 "Negligible change in gravitational potential energy"
             ]
         },
@@ -138,9 +138,6 @@ const pageData = {
             }
         ],
         "outputColumns": 3,
-        // "note": {
-        //     "text": "CoolProp calculates the input-dependent inlet enthalpy and exit temperature. The saturated-vapor curves use embedded property tables."
-        // }
     },
     "plots": {
         "aspectRatio": 1.5,
