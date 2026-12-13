@@ -52,7 +52,7 @@ const pageData = {
         },
         {
             "type": "note",
-            "text": "Define a closed system for the metal piece as indicated by the dashed line. Apply the first law of thermodynamics to the system."
+            "text": "Define a closed system for the metal piece as indicated by the dashed line. Apply the first law of thermodynamics to the defined closed system."
         },
         {
             "type": "note",

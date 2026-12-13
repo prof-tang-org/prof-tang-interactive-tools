@@ -74,7 +74,7 @@ const pageData = {
         },
         {
             "type": "note",
-            "text": "Define a closed system for the water within the piston-cylinder assembly. Apply the first law of thermodynamics to the system:"
+            "text": "Define a closed system for the water within the piston-cylinder assembly. Apply the first law of thermodynamics to the defined closed system:"
         },
         {
             "type": "note",
