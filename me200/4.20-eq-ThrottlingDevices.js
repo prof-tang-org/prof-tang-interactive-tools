@@ -154,7 +154,7 @@ const pageData = {
                     "xLabel": "$p_2 \\text{ [kPa]}$",
                     "yLabel": "$T_2 \\text{ [°C]}$",
                     "xMin": 0,
-                    "xMax": 1300,
+                    "xMax": 1400,
                     "xTickInterval": 200,
                     "yMin": -10,
                     "yMax": 60,
