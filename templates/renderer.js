@@ -2266,14 +2266,17 @@ function injectPlots(state, pageData) {
             }
 
             // Generate Curve
-            const steps = 100;
+            const requestedDataPoints = Number(plotConfig.dataPoints ?? pageData.plots?.dataPoints ?? 101);
+            const dataPoints = Number.isFinite(requestedDataPoints)
+                ? Math.max(2, Math.floor(requestedDataPoints))
+                : 101;
             let xVals;
             if (plotConfig.xLog) {
                 const logMin = Math.log10(xMinVal);
                 const logMax = Math.log10(xMaxVal);
-                xVals = d3.range(0, steps + 1).map(d => Math.pow(10, logMin + (d * (logMax - logMin)) / steps));
+                xVals = d3.range(0, dataPoints).map(d => Math.pow(10, logMin + (d * (logMax - logMin)) / (dataPoints - 1)));
             } else {
-                xVals = d3.range(xMinVal, xMaxVal + (xMaxVal - xMinVal) / steps, (xMaxVal - xMinVal) / steps);
+                xVals = d3.range(0, dataPoints).map(d => xMinVal + (d * (xMaxVal - xMinVal)) / (dataPoints - 1));
             }
 
             const inputDef = pageData.inputOutput.inputs.find(inp => inp.id === plotConfig.x);

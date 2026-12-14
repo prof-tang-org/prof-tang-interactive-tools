@@ -182,6 +182,7 @@
  * @property {string} yLabel - Label for the Y-axis (supports MathJax)
  * @property {number | string} xMin - X-axis lower boundary (number or JS conditional expression)
  * @property {number | string} xMax - X-axis upper boundary (number or JS conditional expression)
+ * @property {number} [dataPoints] - Exact number of sampled points used to draw the active curve
  * @property {number} yMin - Y-axis lower boundary
  * @property {number | number[]} yMax - Y-axis upper boundary (number, or array of numbers for dynamic scaling options depending on curve values or dropdown choices)
  * @property {string} [key] - Unique ID of the dropdown input parameter to map array values of yMax/yTickInterval/xMin/xMax/xTickInterval to choices
@@ -220,6 +221,7 @@
 /**
  * @typedef {Object} PlotsConfig
  * @property {number} [aspectRatio] - Width-to-height ratio of each individual plot (defaults to 1.5)
+ * @property {number} [dataPoints] - Exact number of sampled points used for active curves (defaults to 101)
  * @property {number} [plotColumns] - Number of plot columns per row (e.g. 2) * @property {string[]} [customScripts] - List of external custom plot scripts to load
  * @property {Array<string | string[]>} [customScriptFunctions] - List of expected function names exported by custom scripts (validated on load)
  * @property {PlotSetting[]} settings - List of active interactive charts to plot side-by-side
