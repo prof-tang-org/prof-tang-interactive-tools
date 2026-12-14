@@ -27,17 +27,16 @@ const pageData = {
         {
             "type": "equations",
             "content": [
-                "h_2=h_1+\\frac{V_1^2}{2}-\\frac{V_2^2}{2}",
-                "\\eta_{nozzle}=\\frac{\\frac{V_2^2}{2}}{\\frac{V_{2s}^2}{2}}",
-                "\\frac{V_2^2}{2}=\\eta_{nozzle}\\frac{V_{2s}^2}{2}",
-                "\\frac{V_{2s}^2}{2}=h_1-h_{2s}+\\frac{V_1^2}{2}",
+                "V_2=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}",
+                "V_{2s}=\\sqrt{2(h_1-h_{2s})+V_1^2}",
                 "h_1=h(T_1,p_1)",
                 "s_1=s(T_1,p_1)",
                 "s_{2s}=s_1",
                 "h_{2s}=h(p_2,s_{2s})",
-                "T_{2s}=T(p_2,s_{2s})",    
+                "T_{2s}=T(p_2,s_{2s})",
+                "h_2=h_1+\\frac{V_1^2}{2}-\\eta_{nozzle}\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)",
                 "T_2=T(p_2,h_2)",
-                "s_2=T(p_2,h_2)",
+                "s_2=s(p_2,h_2)"
             ]
         },
         {
@@ -61,30 +60,45 @@ const pageData = {
             ]
         }
     ],
-    // "derivationElements": [
-    //     {
-    //         "type": "header",
-    //         "text": "Derivation"
-    //     },
-    //     {
-    //         "type": "note",
-    //         "text": [
-    //             "Define an open system, i.e., a control volume, for the nozzle indicated by the dashed line. Apply the first law of thermodynamics to the defined open system:",
-    //             "$$\\displaystyle \\frac{dE}{dt}=\\dot Q-\\dot W_{cv}+\\dot m\\left[\\left(h_1-h_2\\right)+\\frac{1}{2}\\left(V_1^2-V_2^2\\right)+g\\left(z_1-z_2\\right)\\right]$$"
-    //         ]
-    //     },
-    //     {
-    //         "type": "note",
-    //         "text": [
-    //             "Simplify the equation by applying the assumptions:",
-    //             "$$\\displaystyle 0=h_1-h_2+\\frac{1}{2}\\left(V_1^2-V_2^2\\right)$$",
-    //             "The isentropic nozzle efficiency is:",
-    //             "$$\\displaystyle \\eta_{nozzle}=\\frac{V_2^2}{V_{2s}^2}$$",
-    //             "For the isentropic process, the exit enthalpy is determined from $p_2$ and $s_{2s}=s_1$. The isentropic exit velocity is:",
-    //             "$$\\displaystyle V_{2s}=\\sqrt{V_1^2+2(1000)(h_1-h_{2s})}$$"
-    //         ]
-    //     }
-    // ],
+    "derivationElements": [
+        {
+            "type": "header",
+            "text": "Derivation"
+        },
+        {
+            "type": "note",
+            "text": [
+                "The definition of isentropic nozzle efficiency is:",
+                "$$\\displaystyle \\eta_{nozzle}=\\frac{\\frac{V_2^2}{2}}{\\frac{V_{2s}^2}{2}}$$",
+                "Thus:",
+                "$$\\displaystyle V_2=\\sqrt{\\eta_{nozzle}}V_{2s}$$"
+            ]
+        },
+        {
+            "type": "note",
+            "text": [
+                "Define an open system, i.e., a control volume, for the nozzle indicated by the dashed line. Apply the first law of thermodynamics to the defined open system for the isentropic process from State 1 to State 2s:",
+                "$$\\displaystyle \\frac{dE}{dt}=\\dot Q-\\dot W_{cv}+\\dot m\\left[\\left(h_1-h_{2s}\\right)+\\frac{1}{2}\\left(V_1^2-V_{2s}^2\\right)+g\\left(z_1-z_2\\right)\\right]$$",
+                "Simplify the above equation by applying the assumptions:",
+                "$$\\displaystyle 0=\\left(h_1-h_{2s}\\right)+\\frac{1}{2}\\left(V_1^2-V_{2s}^2\\right)$$",
+                "$$\\displaystyle V_{2s}=\\sqrt{2(h_1-h_{2s})+V_1^2}$$",
+                "Substitution of the above equation to the equation for $V_2$ gives:",
+                "$$\\displaystyle V_2=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}$$"
+            ]
+        },
+        {
+            "type": "note",
+            "text": [
+                "Apply the first law of thermodynamics to the defined system for process from State 1 to State 2:",
+                "$$\\displaystyle \\frac{dE}{dt}=\\dot Q-\\dot W_{cv}+\\dot m\\left[\\left(h_1-h_2\\right)+\\frac{1}{2}\\left(V_1^2-V_2^2\\right)+g\\left(z_1-z_2\\right)\\right]$$",
+                "Simplify the above equation by applying the assumptions:",
+                "$$\\displaystyle 0=\\left(h_1-h_2\\right)+\\frac{1}{2}\\left(V_1^2-V_2^2\\right)$$",
+                "$$\\displaystyle h_2=h_1+\\frac{V_1^2}{2}-\\frac{V_2^2}{2}$$",
+                "Substitution of the equation for $V_2$ gives:",
+                "$$\\displaystyle h_2=h_1+\\frac{V_1^2}{2}-\\eta_{nozzle}\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)$$"
+            ]
+        }
+    ],
     "schematic": {
         "src": "../assets/me200/4.20-eq-Nozzles.png",
         "alt": "Steady-flow nozzle schematic"
@@ -149,6 +163,11 @@ const pageData = {
                 "decimals": 3
             },
             {
+                "id": "s2s",
+                "text": "Isentropic exit entropy, $s_{2s}$ [kJ/(kg·K)]",
+                "decimals": 3
+            },
+            {
                 "id": "h2s",
                 "text": "Isentropic exit enthalpy, $h_{2s}$ [kJ/kg]",
                 "decimals": 3
@@ -159,13 +178,13 @@ const pageData = {
                 "decimals": 3
             },
             {
-                "id": "s2s",
-                "text": "Isentropic exit entropy, $s_{2s}$ [kJ/(kg·K)]",
+                "id": "V2s",
+                "text": "Isentropic exit velocity, $V_{2s}$ [m/s]",
                 "decimals": 3
             },
             {
-                "id": "V2s",
-                "text": "Isentropic exit velocity, $V_{2s}$ [m/s]",
+                "id": "V2",
+                "text": "Exit velocity, $V_2$ [m/s]",
                 "decimals": 3
             },
             {
@@ -182,11 +201,6 @@ const pageData = {
                 "id": "s2",
                 "text": "Exit entropy, $s_2$ [kJ/(kg·K)]",
                 "decimals": 3
-            },
-            {
-                "id": "V2",
-                "text": "Exit velocity, $V_2$ [m/s]",
-                "decimals": 3
             }
         ],
         "outputColumns": 3
@@ -198,6 +212,34 @@ const pageData = {
             [
                 {
                     "x": "eta",
+                    "y": "V2",
+                    "width": "50%",
+                    "xLabel": "$\\eta_{nozzle}$",
+                    "yLabel": "$V_2 \\text{ [m/s]}$",
+                    "xMin": 0.5,
+                    "xMax": 1,
+                    "xTickInterval": 0.1,
+                    "yMin": 0,
+                    "yMax": 1000,
+                    "yTickInterval": 200
+                },
+                {
+                    "x": "p2",
+                    "y": "V2",
+                    "width": "50%",
+                    "xLabel": "$p_2 \\text{ [kPa]}$",
+                    "yLabel": "$V_2 \\text{ [m/s]}$",
+                    "xMin": 1000,
+                    "xMax": 3000,
+                    "xTickInterval": 500,
+                    "yMin": 0,
+                    "yMax": 1000,
+                    "yTickInterval": 200
+                }
+            ],
+            [
+                {
+                    "x": "eta",
                     "y": "h2",
                     "width": "50%",
                     "xLabel": "$\\eta_{nozzle}$",
@@ -261,9 +303,9 @@ const pageData = {
                     "xMin": 0.5,
                     "xMax": 1,
                     "xTickInterval": 0.1,
-                    "yMin": 5,
-                    "yMax": 8,
-                    "yTickInterval": 0.5
+                    "yMin": 6.5,
+                    "yMax": 7.1,
+                    "yTickInterval": 0.1
                 },
                 {
                     "x": "p2",
@@ -274,37 +316,9 @@ const pageData = {
                     "xMin": 1000,
                     "xMax": 3000,
                     "xTickInterval": 500,
-                    "yMin": 5,
-                    "yMax": 8,
-                    "yTickInterval": 0.5
-                }
-            ],
-            [
-                {
-                    "x": "eta",
-                    "y": "V2",
-                    "width": "50%",
-                    "xLabel": "$\\eta_{nozzle}$",
-                    "yLabel": "$V_2 \\text{ [m/s]}$",
-                    "xMin": 0.5,
-                    "xMax": 1,
-                    "xTickInterval": 0.1,
-                    "yMin": 0,
-                    "yMax": 1000,
-                    "yTickInterval": 200
-                },
-                {
-                    "x": "p2",
-                    "y": "V2",
-                    "width": "50%",
-                    "xLabel": "$p_2 \\text{ [kPa]}$",
-                    "yLabel": "$V_2 \\text{ [m/s]}$",
-                    "xMin": 1000,
-                    "xMax": 3000,
-                    "xTickInterval": 500,
-                    "yMin": 0,
-                    "yMax": 1000,
-                    "yTickInterval": 200
+                    "yMin": 6.5,
+                    "yMax": 7.1,
+                    "yTickInterval": 0.1
                 }
             ],
             [
