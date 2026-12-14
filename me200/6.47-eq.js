@@ -27,8 +27,7 @@ const pageData = {
         {
             "type": "equations",
             "content": [
-                "V_2=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}",
-                "V_{2s}=\\sqrt{2(h_1-h_{2s})+V_1^2}",
+                "V_2=\\sqrt{\\eta_{nozzle}}V_{2s}=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}",
                 "h_1=h(T_1,p_1)",
                 "s_1=s(T_1,p_1)",
                 "s_{2s}=s_1",
@@ -42,13 +41,13 @@ const pageData = {
         {
             "type": "symbols",
             "content": [
-                { "symbol": "$h_1$", "definition": "specific enthalpy at the nozzle inlet" },
-                { "symbol": "$h_2$", "definition": "specific enthalpy at the nozzle exit" },
-                { "symbol": "$h_{2s}$", "definition": "specific enthalpy at the nozzle exit of an isentropic process" },
+                { "symbol": "$\\eta_{nozzle}$", "definition": "isentropic nozzle efficiency" },
                 { "symbol": "$V_1$", "definition": "velocity at the nozzle inlet" },
                 { "symbol": "$V_2$", "definition": "velocity at the nozzle exit" },
                 { "symbol": "$V_{2s}$", "definition": "velocity at the nozzle exit of an isentropic process" },
-                { "symbol": "$\\eta_{nozzle}$", "definition": "isentropic nozzle efficiency" },
+                { "symbol": "$h_1$", "definition": "specific enthalpy at the nozzle inlet" },
+                { "symbol": "$h_2$", "definition": "specific enthalpy at the nozzle exit" },
+                { "symbol": "$h_{2s}$", "definition": "specific enthalpy at the nozzle exit of an isentropic process" },
                 { "symbol": "$T_1$", "definition": "temperature at the nozzle inlet" },
                 { "symbol": "$T_2$", "definition": "temperature at the nozzle exit" },
                 { "symbol": "$T_{2s}$", "definition": "temperature at the nozzle exit of an isentropic process" },
