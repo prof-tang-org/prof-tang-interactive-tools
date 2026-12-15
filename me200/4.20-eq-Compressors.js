@@ -155,7 +155,7 @@ const pageData = {
                     "xMin": 1000,
                     "xMax": 1500,
                     "xTickInterval": 100,
-                    "yMin": 430,
+                    "yMin": 420,
                     "yMax": 490,
                     "yTickInterval": 10
                 },
@@ -168,7 +168,7 @@ const pageData = {
                     "xMin": 70,
                     "xMax": 95,
                     "xTickInterval": 5,
-                    "yMin": 430,
+                    "yMin": 420,
                     "yMax": 490,
                     "yTickInterval": 10
                 }
