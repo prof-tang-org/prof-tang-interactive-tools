@@ -78,7 +78,7 @@ const pageData = {
             "type": "note",
             "text": [
                 "The definition of isentropic compressor efficiency is:",
-                "$$\\displaystyle \\eta_{cp}=\\frac{\\dot W_{cp,s}}{\\dot W_{cp}}=\\frac{\\dot W_{cv,s}/\\dot m}{\\dot W_{cv}/\\dot m}=\\frac{h_{2s}-h_1}{h_2-h_1}$$",
+                "$$\\displaystyle \\eta_{cp}=\\frac{\\dot W_{cp,s}}{\\dot W_{cp}}=\\frac{\\dot W_{cp,s}/\\dot m}{\\dot W_{cp}/\\dot m}=\\frac{h_{2s}-h_1}{h_2-h_1}$$",
                 "Thus, the specific enthalpy at the compressor exit is:",
                 "$$\\displaystyle h_2=h_1+\\frac{h_{2s}-h_1}{\\eta_{cp}}$$",
                 "Substitution of the above equation to the equation for $\\dot W_{cp}$ gives:",

@@ -78,7 +78,7 @@ const pageData = {
             "type": "note",
             "text": [
                 "The definition of isentropic turbine efficiency is:",
-                "$$\\displaystyle \\eta_t=\\frac{\\dot W_t}{\\dot W_{t,s}}=\\frac{\\dot W_{cv}/\\dot m}{\\dot W_{cv,s}/\\dot m}=\\frac{h_1-h_2}{h_1-h_{2s}}$$",
+                "$$\\displaystyle \\eta_t=\\frac{\\dot W_t}{\\dot W_{t,s}}=\\frac{\\dot W_{t}/\\dot m}{\\dot W_{t,s}/\\dot m}=\\frac{h_1-h_2}{h_1-h_{2s}}$$",
                 "Thus, the specific enthalpy at the turbine exit is:",
                 "$$\\displaystyle h_2=h_1-\\eta_t(h_1-h_{2s})$$",
                 "Substitution of the above equation to the equation for $\\dot W_t$ gives:",
