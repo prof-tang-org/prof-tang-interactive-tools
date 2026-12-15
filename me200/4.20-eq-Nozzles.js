@@ -152,7 +152,7 @@ const pageData = {
                     "xMin": 0,
                     "xMax": 600,
                     "xTickInterval": 200,
-                    "yMin": 2800,
+                    "yMin": 2700,
                     "yMax": 3200,
                     "yTickInterval": 100
                 },
@@ -165,7 +165,7 @@ const pageData = {
                     "xMin": 0,
                     "xMax": 600,
                     "xTickInterval": 200,
-                    "yMin": 200,
+                    "yMin": 150,
                     "yMax": 400,
                     "yTickInterval": 50
                 },
@@ -178,7 +178,7 @@ const pageData = {
                     "xMin": 1000,
                     "xMax": 3000,
                     "xTickInterval": 500,
-                    "yMin": 200,
+                    "yMin": 150,
                     "yMax": 400,
                     "yTickInterval": 50
                 }
@@ -226,7 +226,7 @@ const pageData = {
                     "xMin": 2600,
                     "xMax": 3200,
                     "xTickInterval": 100,
-                    "yMin": 200,
+                    "yMin": 150,
                     "yMax": 400,
                     "yTickInterval": 50,
                     "showPoint": false,

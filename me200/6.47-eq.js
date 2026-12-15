@@ -27,13 +27,13 @@ const pageData = {
         {
             "type": "equations",
             "content": [
-                "V_2=\\sqrt{\\eta_{nozzle}}V_{2s}=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}",
+                "V_2=\\sqrt{\\eta_n}V_{2s}=\\sqrt{\\eta_n\\left[2(h_1-h_{2s})+V_1^2\\right]}",
                 "h_1=h(T_1,p_1)",
                 "s_1=s(T_1,p_1)",
                 "s_{2s}=s_1",
                 "h_{2s}=h(p_2,s_{2s})",
                 "T_{2s}=T(p_2,s_{2s})",
-                "h_2=h_1+\\frac{V_1^2}{2}-\\eta_{nozzle}\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)",
+                "h_2=h_1+\\frac{V_1^2}{2}-\\eta_n\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)",
                 "T_2=T(p_2,h_2)",
                 "s_2=s(p_2,h_2)"
             ]
@@ -41,7 +41,7 @@ const pageData = {
         {
             "type": "symbols",
             "content": [
-                { "symbol": "$\\eta_{nozzle}$", "definition": "isentropic nozzle efficiency" },
+                { "symbol": "$\\eta_n$", "definition": "isentropic nozzle efficiency" },
                 { "symbol": "$V_1$", "definition": "velocity at the nozzle inlet" },
                 { "symbol": "$V_2$", "definition": "velocity at the nozzle exit" },
                 { "symbol": "$V_{2s}$", "definition": "velocity at the nozzle exit of an isentropic process" },
@@ -68,9 +68,9 @@ const pageData = {
             "type": "note",
             "text": [
                 "The definition of isentropic nozzle efficiency is:",
-                "$$\\displaystyle \\eta_{nozzle}=\\frac{\\frac{V_2^2}{2}}{\\frac{V_{2s}^2}{2}}$$",
+                "$$\\displaystyle \\eta_n=\\frac{\\frac{V_2^2}{2}}{\\frac{V_{2s}^2}{2}}$$",
                 "Thus:",
-                "$$\\displaystyle V_2=\\sqrt{\\eta_{nozzle}}V_{2s}$$"
+                "$$\\displaystyle V_2=\\sqrt{\\eta_n}V_{2s}$$"
             ]
         },
         {
@@ -82,7 +82,7 @@ const pageData = {
                 "$$\\displaystyle 0=\\left(h_1-h_{2s}\\right)+\\frac{1}{2}\\left(V_1^2-V_{2s}^2\\right)$$",
                 "$$\\displaystyle V_{2s}=\\sqrt{2(h_1-h_{2s})+V_1^2}$$",
                 "Substitution of the above equation to the equation for $V_2$ gives:",
-                "$$\\displaystyle V_2=\\sqrt{\\eta_{nozzle}\\left[2(h_1-h_{2s})+V_1^2\\right]}$$"
+                "$$\\displaystyle V_2=\\sqrt{\\eta_n\\left[2(h_1-h_{2s})+V_1^2\\right]}$$"
             ]
         },
         {
@@ -94,7 +94,7 @@ const pageData = {
                 "$$\\displaystyle 0=\\left(h_1-h_2\\right)+\\frac{1}{2}\\left(V_1^2-V_2^2\\right)$$",
                 "$$\\displaystyle h_2=h_1+\\frac{V_1^2}{2}-\\frac{V_2^2}{2}$$",
                 "Substitution of the equation for $V_2$ gives:",
-                "$$\\displaystyle h_2=h_1+\\frac{V_1^2}{2}-\\eta_{nozzle}\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)$$"
+                "$$\\displaystyle h_2=h_1+\\frac{V_1^2}{2}-\\eta_n\\left(h_1-h_{2s}+\\frac{V_1^2}{2}\\right)$$"
             ]
         }
     ],
@@ -134,7 +134,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "eta",
-                "text": "Isentropic nozzle efficiency, $\\eta_{nozzle}$",
+                "text": "Isentropic nozzle efficiency, $\\eta_n$",
                 "min": 0.5,
                 "max": 1,
                 "initialValue": 0.9,
@@ -213,7 +213,7 @@ const pageData = {
                     "x": "eta",
                     "y": "V2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{nozzle}$",
+                    "xLabel": "$\\eta_n$",
                     "yLabel": "$V_2 \\text{ [m/s]}$",
                     "xMin": 0.5,
                     "xMax": 1,
@@ -241,13 +241,13 @@ const pageData = {
                     "x": "eta",
                     "y": "h2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{nozzle}$",
+                    "xLabel": "$\\eta_n$",
                     "yLabel": "$h_2 \\text{ [kJ/kg]}$",
                     "xMin": 0.5,
                     "xMax": 1,
                     "xTickInterval": 0.1,
                     "yMin": 2700,
-                    "yMax": 3100,
+                    "yMax": 3200,
                     "yTickInterval": 100
                 },
                 {
@@ -260,7 +260,7 @@ const pageData = {
                     "xMax": 3000,
                     "xTickInterval": 500,
                     "yMin": 2700,
-                    "yMax": 3100,
+                    "yMax": 3200,
                     "yTickInterval": 100
                 }
             ],
@@ -269,7 +269,7 @@ const pageData = {
                     "x": "eta",
                     "y": "T2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{nozzle}$",
+                    "xLabel": "$\\eta_n$",
                     "yLabel": "$T_2 \\text{ [°C]}$",
                     "xMin": 0.5,
                     "xMax": 1,
@@ -297,7 +297,7 @@ const pageData = {
                     "x": "eta",
                     "y": "s2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{nozzle}$",
+                    "xLabel": "$\\eta_n$",
                     "yLabel": "$s_2 \\text{ [kJ/(kg·K)]}$",
                     "xMin": 0.5,
                     "xMax": 1,
