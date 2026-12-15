@@ -26,13 +26,13 @@ const pageData = {
         {
             "type": "equations",
             "content": [
-                "\\dot W_t=\\dot W_{cv}=\\dot m\\eta_{turbine}(h_1-h_{2s})",
+                "\\dot W_t=\\dot W_{cv}=\\dot m\\eta_t(h_1-h_{2s})",
                 "h_1=h(T_1,p_1)",
                 "s_1=s(T_1,p_1)",
                 "s_{2s}=s_1",
                 "h_{2s}=h(p_2,s_{2s})",
                 "T_{2s}=T(p_2,s_{2s})",
-                "h_2=h_1-\\eta_{turbine}(h_1-h_{2s})",
+                "h_2=h_1-\\eta_t(h_1-h_{2s})",
                 "T_2=T(p_2,h_2)",
                 "s_2=s(p_2,h_2)"
             ]
@@ -40,7 +40,7 @@ const pageData = {
         {
             "type": "symbols",
             "content": [
-                { "symbol": "$\\eta_{turbine}$", "definition": "isentropic turbine efficiency" },
+                { "symbol": "$\\eta_t$", "definition": "isentropic turbine efficiency" },
                 { "symbol": "$\\dot m$", "definition": "mass flow rate" },
                 { "symbol": "$h_1$", "definition": "specific enthalpy at the turbine inlet" },
                 { "symbol": "$h_2$", "definition": "specific enthalpy at the turbine exit" },
@@ -78,11 +78,11 @@ const pageData = {
             "type": "note",
             "text": [
                 "The definition of isentropic turbine efficiency is:",
-                "$$\\displaystyle \\eta_{turbine}=\\frac{\\dot W_t}{\\dot W_{t,s}}=\\frac{\\dot W_{cv}/\\dot m}{\\dot W_{cv,s}/\\dot m}=\\frac{h_1-h_2}{h_1-h_{2s}}$$",
+                "$$\\displaystyle \\eta_t=\\frac{\\dot W_t}{\\dot W_{t,s}}=\\frac{\\dot W_{cv}/\\dot m}{\\dot W_{cv,s}/\\dot m}=\\frac{h_1-h_2}{h_1-h_{2s}}$$",
                 "Thus, the specific enthalpy at the turbine exit is:",
-                "$$\\displaystyle h_2=h_1-\\eta_{turbine}(h_1-h_{2s})$$",
+                "$$\\displaystyle h_2=h_1-\\eta_t(h_1-h_{2s})$$",
                 "Substitution of the above equation to the equation for $\\dot W_t$ gives:",
-                "$$\\displaystyle \\dot W_t=\\dot W_{cv}=\\dot m\\eta_{turbine}(h_1-h_{2s})$$"
+                "$$\\displaystyle \\dot W_t=\\dot W_{cv}=\\dot m\\eta_t(h_1-h_{2s})$$"
             ]
         },
         {
@@ -133,7 +133,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "eta",
-                "text": "Isentropic turbine efficiency, $\\eta_{turbine}$",
+                "text": "Isentropic turbine efficiency, $\\eta_t$",
                 "min": 0.5,
                 "max": 1,
                 "initialValue": 0.85,
@@ -207,7 +207,7 @@ const pageData = {
                     "x": "eta",
                     "y": "Wdot",
                     "width": "50%",
-                    "xLabel": "$\\eta_{turbine}$",
+                    "xLabel": "$\\eta_t$",
                     "yLabel": "$\\dot W_t \\text{ [kW]}$",
                     "xMin": 0.5,
                     "xMax": 1,
@@ -235,13 +235,13 @@ const pageData = {
                     "x": "eta",
                     "y": "h2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{turbine}$",
+                    "xLabel": "$\\eta_t$",
                     "yLabel": "$h_2 \\text{ [kJ/kg]}$",
                     "xMin": 0.5,
                     "xMax": 1,
                     "xTickInterval": 0.1,
                     "yMin": 2700,
-                    "yMax": 3200,
+                    "yMax": 3300,
                     "yTickInterval": 100
                 },
                 {
@@ -254,7 +254,7 @@ const pageData = {
                     "xMax": 2000,
                     "xTickInterval": 200,
                     "yMin": 2700,
-                    "yMax": 3200,
+                    "yMax": 3300,
                     "yTickInterval": 100
                 }
             ],
@@ -263,7 +263,7 @@ const pageData = {
                     "x": "eta",
                     "y": "T2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{turbine}$",
+                    "xLabel": "$\\eta_t$",
                     "yLabel": "$T_2 \\text{ [°C]}$",
                     "xMin": 0.5,
                     "xMax": 1,
@@ -291,7 +291,7 @@ const pageData = {
                     "x": "eta",
                     "y": "s2",
                     "width": "50%",
-                    "xLabel": "$\\eta_{turbine}$",
+                    "xLabel": "$\\eta_t$",
                     "yLabel": "$s_2 \\text{ [kJ/(kg·K)]}$",
                     "xMin": 0.5,
                     "xMax": 1,

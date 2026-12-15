@@ -164,7 +164,7 @@ const pageData = {
                     "xMin": 1000,
                     "xMax": 2000,
                     "xTickInterval": 200,
-                    "yMin": 2800,
+                    "yMin": 2700,
                     "yMax": 3300,
                     "yTickInterval": 100
                 },
@@ -177,7 +177,7 @@ const pageData = {
                     "xMin": 250,
                     "xMax": 400,
                     "xTickInterval": 25,
-                    "yMin": 2800,
+                    "yMin": 2700,
                     "yMax": 3300,
                     "yTickInterval": 100
                 }
@@ -193,7 +193,7 @@ const pageData = {
                     "xMax": 2000,
                     "xTickInterval": 200,
                     "yMin": 0,
-                    "yMax": 400,
+                    "yMax": 600,
                     "yTickInterval": 100
                 },
                     {
@@ -206,7 +206,7 @@ const pageData = {
                     "xMax": 400,
                     "xTickInterval": 25,
                     "yMin": 0,
-                    "yMax": 400,
+                    "yMax": 600,
                     "yTickInterval": 100
                 }
             ],
@@ -253,7 +253,7 @@ const pageData = {
                     "xMin": 2600,
                     "xMax": 3400,
                     "xTickInterval": 200,
-                    "yMin": 200,
+                    "yMin": 150,
                     "yMax": 500,
                     "yTickInterval": 50,
                     "showPoint": false,
