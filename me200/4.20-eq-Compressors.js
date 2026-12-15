@@ -35,7 +35,7 @@ const pageData = {
             "type": "symbols",
             "content": [
                 { "symbol": "$\\dot W_{cp}$", "definition": "power input to the compressor" },
-                { "symbol": "$\\dot W_{cv}$", "definition": "work done by the defined system" },
+                { "symbol": "$\\dot W_{cv}$", "definition": "power done by the defined system" },
                 { "symbol": "$\\dot m$", "definition": "mass flow rate" },
                 { "symbol": "$h_1$", "definition": "specific enthalpy at the compressor inlet" },
                 { "symbol": "$h_2$", "definition": "specific enthalpy at the compressor exit" },

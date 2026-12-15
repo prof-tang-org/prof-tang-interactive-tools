@@ -33,7 +33,7 @@ const pageData = {
             "type": "symbols",
             "content": [
                 { "symbol": "$\\dot W_p$", "definition": "power input to the pump" },
-                { "symbol": "$\\dot W_{cv}$", "definition": "work done by the defined system" },
+                { "symbol": "$\\dot W_{cv}$", "definition": "power done by the defined system" },
                 { "symbol": "$\\dot m$", "definition": "mass flow rate" },
                 { "symbol": "$V_1$", "definition": "velocity at the system inlet" },
                 { "symbol": "$V_2$", "definition": "velocity at the system exit" },

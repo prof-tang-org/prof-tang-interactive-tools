@@ -34,7 +34,7 @@ const pageData = {
             "type": "symbols",
             "content": [
                 { "symbol": "$\\dot W_t$", "definition": "power output from the turbine" },
-                { "symbol": "$\\dot W_{cv}$", "definition": "work done by the defined system" },
+                { "symbol": "$\\dot W_{cv}$", "definition": "power done by the defined system" },
                 { "symbol": "$\\dot m$", "definition": "mass flow rate" },
                 { "symbol": "$h_1$", "definition": "specific enthalpy at the turbine inlet" },
                 { "symbol": "$h_2$", "definition": "specific enthalpy at the turbine exit" },
