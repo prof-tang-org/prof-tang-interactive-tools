@@ -3171,7 +3171,6 @@ function drawPlotPoints(plotCtx) {
 
         svg.append('circle')
             .attr('class', 'nondragpt')
-            .attr('clip-path', `url(#${clipId})`)
             .attr('cx', p.px)
             .attr('cy', p.py)
             .attr('r', (plotConfig.pointRadius ?? 5) * scale)

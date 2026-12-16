@@ -29,8 +29,8 @@ const pageData = {
             "content": [
                 { "symbol": "$T$", "definition": "thermodynamic temperature" },
                 { "symbol": "$p$", "definition": "absolute pressure" },
-                { "symbol": "$T_1, p_1$", "definition": "initial temperature and pressure" },
-                { "symbol": "$T_2, p_2$", "definition": "final temperature and pressure" }
+                { "symbol": "subscript 1", "definition": "initial temperature and pressure" },
+                { "symbol": "subscript 2", "definition": "final temperature and pressure" }
             ]
         }
     ],
@@ -104,9 +104,9 @@ const pageData = {
                 "yTickInterval": "T1 * 1000 / p1 < 2000 ? 250 : 1000",
                 "points": [["p1", "T1"], ["p2", "T2"]],
                 "showLines": false,
-                "pointColors": ["#111", "transparent"],
+                "pointColors": ["#9ca3af", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#111" },
+                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             },
@@ -125,13 +125,13 @@ const pageData = {
                 "yTickInterval": "p1 * 1000 / T1 < 500 ? 100 : 500",
                 "points": [["T1", "p1"], ["T2", "p2"]],
                 "showLines": false,
-                "pointColors": ["#111", "transparent"],
+                "pointColors": ["#9ca3af", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#111" },
+                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             }
         ],
-        "text": "The line shows the calculated final-state variable vs the specified one for the current initial state. **Drag the marked point** or use the sliders above to change the final state."
+        // "text": "The line shows the calculated final-state variable vs the specified one for the current initial state. **Drag the marked point** or use the sliders above to change the final state."
     }
 };

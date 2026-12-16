@@ -13,7 +13,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "The gas behaves as an ideal gas"
+                "Ideal gases"
             ]
         },
         {
@@ -83,7 +83,7 @@ const pageData = {
                 "type": "map",
                 "key": "gas",
                 "value": [28.97, 32.00, 28.01, 44.01],
-                "decimals": 2
+                "decimals": 4
             },
             {
                 "id": "R",
@@ -149,6 +149,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "All properties are computed from the ideal gas law $pv = RT$. Dashed gray curves show the limits of the input range. **Drag the marked point** on either plot or use the inputs above to change the state."
+        // "text": "All properties are computed from the ideal gas law $pv = RT$. Dashed gray curves show the limits of the input range. **Drag the marked point** on either plot or use the inputs above to change the state."
     }
 };

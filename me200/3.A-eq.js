@@ -29,8 +29,8 @@ const pageData = {
             "content": [
                 { "symbol": "$p$", "definition": "absolute pressure" },
                 { "symbol": "$V$", "definition": "volume" },
-                { "symbol": "$p_1, V_1$", "definition": "initial pressure and volume" },
-                { "symbol": "$p_2, V_2$", "definition": "final pressure and volume" }
+                { "symbol": "subscript 1", "definition": "initial state" },
+                { "symbol": "subscript 2", "definition": "final state" }
             ]
         }
     ],
@@ -104,9 +104,9 @@ const pageData = {
                 "yTickInterval": [0.2, 2],
                 "points": [["p1", "V1"], ["p2", "V2"]],
                 "showLines": false,
-                "pointColors": ["#111", "transparent"],
+                "pointColors": ["#9ca3af", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#111" },
+                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             },
@@ -125,13 +125,13 @@ const pageData = {
                 "yTickInterval": [200, 2000],
                 "points": [["V1", "p1"], ["V2", "p2"]],
                 "showLines": false,
-                "pointColors": ["#111", "transparent"],
+                "pointColors": ["#9ca3af", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#111" },
+                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             }
         ],
-        "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state. **Drag the marked point** or use the sliders above to change the final state."
+        // "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state. **Drag the marked point** or use the sliders above to change the final state."
     }
 };

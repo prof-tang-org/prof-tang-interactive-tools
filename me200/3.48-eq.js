@@ -167,7 +167,7 @@ const pageData = {
         "outputColumns": 2
     },
     "plots": {
-        "aspectRatio": 1.25,
+        "aspectRatio": 2,
         "settings": [
             [
                 {
@@ -190,6 +190,8 @@ const pageData = {
                         { "gas": "he", "text": "He", "labelPosition": "right" }
                     ]
                 },
+            ],
+            [
                 {
                     "x": "T",
                     "y": "k",
