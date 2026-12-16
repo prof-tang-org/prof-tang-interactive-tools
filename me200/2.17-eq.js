@@ -15,26 +15,37 @@ const pageData = {
     },
     "equationElements": [
         {
+            "type": "assumptions",
+            "content": [
+                "Polytropic processes in a closed system"
+            ]
+        },
+        {
             "type": "equations",
             "content": [
-                "\\text{Polytropic process: } pV^n = \\text{constant}",
-                "W = \\begin{cases} p_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right) & \\text{if } n = 1.0 \\\\ \\frac{p_2 V_2 - p_1 V_1}{1 - n} & \\text{if } n \\neq 1.0 \\end{cases}"
+                // "'Polytropic process:'",
+                // "pV^n = \\text{constant}",
+                // "p_1 V_1^n = p_2 V_2^n",
+                // "W = \\begin{cases} p_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right) & \\text{for } n = 1.0 \\\\ \\frac{p_2 V_2 - p_1 V_1}{1 - n} & \\text{for } n \\neq 1.0 \\end{cases}",
+                "W = \\frac{p_2 V_2 - p_1 V_1}{1 - n} \\quad \\text{for } n \\neq 1.0",
+                "W = p_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right) \\quad \\text{for } n = 1.0"
             ]
         },
         {
             "type": "symbols",
             "content": [
                 { "symbol": "$W$", "definition": "work done by the gas" },
-                { "symbol": "$V_1$", "definition": "initial volume" },
-                { "symbol": "$V_2$", "definition": "final volume" },
                 { "symbol": "$p$", "definition": "absolute pressure" },
+                { "symbol": "$V$", "definition": "volume" },
+                { "symbol": "subscript 1", "definition": "initial state" },
+                { "symbol": "subscript 2", "definition": "final state" },
                 { "symbol": "$n$", "definition": "polytropic index" }
             ]
         },
-        {
-            "type": "note",
-            "text": "Note: $p_1V_1 = p_2V_2$ for $n = 1.0$"
-        }
+        // {
+        //     "type": "note",
+        //     "text": "Note: $p_1V_1 = p_2V_2$ for $n = 1.0$"
+        // }
     ],
     "derivationElements": [
         {
@@ -48,17 +59,20 @@ const pageData = {
         {
             "type": "note",
             "text": "$$\\displaystyle W = \\int_{V_1}^{V_2} p \\, dV$$"
-        },
+        },        
         {
             "type": "note",
             "text": [
-                "For $n = 1.0$:",
-                "$$\\displaystyle W = \\int_{V_1}^{V_2} \\frac{\\text{constant}}{V} dV = \\text{constant} \\ln\\left(\\frac{V_2}{V_1}\\right) = p_1V_1 \\ln\\left(\\frac{V_2}{V_1}\\right)$$",
+                "For polytropic processes,",
+                "$$\\displaystyle pV^n=\\text{constant}$$",
+                "$$\\displaystyle p_1 V_1^n=p_2 V_2^n=\\text{constant}$$",
                 "For $n \\neq 1.0$:",
                 "$$\\displaystyle \\begin{aligned} W &= \\int_{V_1}^{V_2} \\frac{\\text{constant}}{V^n} \\, dV \\\\"
                 + "&= \\frac{\\text{constant}(V_2^{1-n} - V_1^{1-n})}{1-n} \\\\"
                 + "&= \\frac{(p_2V_2^n)V_2^{1-n} - (p_1V_1^n)V_1^{1-n}}{1-n} \\\\"
-                + "&= \\frac{p_2 V_2 - p_1 V_1}{1 - n} \\end{aligned}$$"
+                + "&= \\frac{p_2 V_2 - p_1 V_1}{1 - n} \\end{aligned}$$",
+                "For $n = 1.0$:",
+                "$$\\displaystyle W = \\int_{V_1}^{V_2} \\frac{\\text{constant}}{V} dV = \\text{constant} \\ln\\left(\\frac{V_2}{V_1}\\right) = p_1V_1 \\ln\\left(\\frac{V_2}{V_1}\\right)$$",
             ]
         }
     ],
@@ -116,7 +130,7 @@ const pageData = {
         "outputColumns": 2
     },
     "plots": {
-        "aspectRatio": 1.1875,
+        "aspectRatio": 1.2,
         "settings": [
             {
                 "y": "pressure-2",
@@ -126,7 +140,7 @@ const pageData = {
                 "xMin": 0.0,
                 "xMax": 0.2,
                 "yMin": 0,
-                "yMax": 450,
+                "yMax": 500,
                 "activeLabel": "$n = {polytropic-n}$",
                 "reference": [
                     {
@@ -138,6 +152,9 @@ const pageData = {
                         "text": "$n = 2$"
                     }
                 ]
+            },
+            {
+                "width": "0%",
             },
             {
                 "y": "work",
@@ -161,6 +178,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "Curves show how pressure and work change with volume for different polytropic indices. Drag the red point to see values at different final volumes."
+        // "text": "Curves show how pressure and work change with volume for different polytropic indices. Drag the red point to see values at different final volumes."
     }
 };

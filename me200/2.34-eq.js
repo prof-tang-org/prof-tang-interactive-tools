@@ -8,7 +8,7 @@ const pageData = {
                 "mobile": "100%"
             },
             {
-                "desktop": "0.6fr 1.4fr",
+                "desktop": "0.3fr 1fr",
                 "mobile": "100%"
             }
 
@@ -37,7 +37,8 @@ const pageData = {
                 { "symbol": "$\\dot{Q}_{\\text{conv}}$", "definition": "heat transfer rate" },
                 { "symbol": "$h$", "definition": "convection heat transfer coefficient" },
                 { "symbol": "$A$", "definition": "area of the surface" },
-                { "symbol": "$T_s,\\,T_\\infty$", "definition": "temperatures of the surface and the fluid, respectively" }
+                { "symbol": "$T_s$", "definition": "temperature of the surface" },
+                { "symbol": "$T_\\infty$", "definition": "temperature of the fluid" }
             ]
         }
     ],
@@ -49,11 +50,10 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "T-inf",
-                "text": "$T_\\infty$ — fluid temperature [K], fixed",
+                "text": "$T_\\infty$ — fluid temperature [K]",
                 "value": 300
             }
         ],
-        // "inputColumns": 3,
         "inputs": [
             {
                 "type": "slider",
@@ -83,7 +83,7 @@ const pageData = {
                 "initialValue": 325
             }
         ],
-        //"outputColumns": 1,
+         "inputColumns": 3,        
         "outputs": [
             {
                 "id": "Q",
@@ -92,16 +92,19 @@ const pageData = {
                 "value": "h * A * (Ts - T-inf) / 1000",
                 "decimals": 3
             }
-        ]
+        ],
+        "outputColumns": 1,
     },
     "plots": {
-        "aspectRatio": 1,
+        "aspectRatio": 1.3,
         "settings": [
             [
                 {
+                },
+                {
                     "x": "h",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "60%",
                     "xLabel": "$h \\text{ [W/(m²·K)]}$",
                     "yLabel": "$\\dot{Q} \\text{ [kW]}$",
                     "xMin": 0,
@@ -111,10 +114,14 @@ const pageData = {
                     "yMax": "Q < 6 ? 6 : 30",
                     "yTickInterval": "Q < 6 ? 1.5 : 7.5"
                 },
+                {                    
+                }
+            ],
+            [
                 {
                     "x": "A",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "50%",
                     "xLabel": "$A \\text{ [m²]}$",
                     "yLabel": "$\\dot{Q} \\text{ [kW]}$",
                     "xMin": 0,
@@ -127,7 +134,7 @@ const pageData = {
                 {
                     "x": "Ts",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "50%",
                     "xLabel": "$T_s \\text{ [K]}$",
                     "yLabel": "$\\dot{Q} \\text{ [kW]}$",
                     "xMin": 300,

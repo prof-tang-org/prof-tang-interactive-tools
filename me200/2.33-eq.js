@@ -8,7 +8,7 @@ const pageData = {
                 "mobile": "100%"
             },
             {
-                "desktop": "0.8fr 1.3fr",
+                "desktop": "0.3fr 0.7fr",
                 "mobile": "100%"
             }
 
@@ -38,7 +38,8 @@ const pageData = {
                 { "symbol": "$\\varepsilon$", "definition": "emissivity of the small surface" },
                 { "symbol": "$\\sigma$", "definition": "Stefan–Boltzmann constant, $5.67\\times10^{-8}\\ \\text{W/(m}^2\\text{·K}^4\\text{)}$" },
                 { "symbol": "$A$", "definition": "area of the small surface" },
-                { "symbol": "$T_s,\\,T_{\\text{sur}}$", "definition": "thermodynamic temperatures of the small surface and the large surrounding surface, respectively" }
+                { "symbol": "$T_s$", "definition": "temperature of the small surface" },
+                { "symbol": "$T_{\\text{sur}}$", "definition": "temperature of the large surrounding surface" }
             ]
         }
     ],
@@ -50,7 +51,7 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "T-sur",
-                "text": "$T_{\\text{sur}}$ — surrounding temperature [K], fixed",
+                "text": "$T_{\\text{sur}}$ — surrounding temperature [K]",
                 "value": 300
             }
         ],
@@ -94,13 +95,15 @@ const pageData = {
         ]
     },
     "plots": {
-        "aspectRatio": 1,
+        "aspectRatio": 1.3,
         "settings": [
             [
+                {                    
+                },
                 {
                     "x": "eps",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "60%",
                     "xLabel": "$\\varepsilon \\text{ [-]}$",
                     "yLabel": "$\\dot{Q} \\text{ [W]}$",
                     "xMin": 0,
@@ -110,10 +113,14 @@ const pageData = {
                     "yMax": [100, 400, 1600],
                     "yTickInterval": [25, 100, 400]
                 },
+                {                    
+                }
+            ],
+            [
                 {
                     "x": "A",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "50%",
                     "xLabel": "$A \\text{ [m²]}$",
                     "yLabel": "$\\dot{Q} \\text{ [W]}$",
                     "xMin": 0,
@@ -126,7 +133,7 @@ const pageData = {
                 {
                     "x": "Ts",
                     "y": "Q",
-                    "width": "33.33%",
+                    "width": "50%",
                     "xLabel": "$T_s \\text{ [K]}$",
                     "yLabel": "$\\dot{Q} \\text{ [W]}$",
                     "xMin": 300,
@@ -138,6 +145,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{rad}}$ change."
+        // "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{rad}}$ change."
     }
 };

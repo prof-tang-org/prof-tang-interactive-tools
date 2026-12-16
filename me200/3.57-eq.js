@@ -17,15 +17,16 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Ideal gas in a closed system",
-                "Polytropic process"
+                "Polytropic processes in a closed system",
+                "Ideal gases"
             ]
         },
         {
             "type": "equations",
             "content": [
                 "W = \\frac{mR(T_2 - T_1)}{1 - n} = \\frac{mRT_1\\left[\\left(\\frac{V_1}{V_2}\\right)^{n-1} - 1\\right]}{1 - n} \\quad \\text{for } n \\neq 1",
-                "W = mRT \\ln\\frac{V_2}{V_1} \\quad \\text{for } n = 1"
+                "W = mRT \\ln\\frac{V_2}{V_1} \\quad \\text{for } n = 1",
+                // "W = \\begin{cases} \\frac{mR(T_2 - T_1)}{1 - n} = \\frac{mRT_1\\left[\\left(\\frac{V_1}{V_2}\\right)^{n-1} - 1\\right]}{1 - n} \\quad & \\text{for } n \\neq 1.0 \\\\ mRT \\ln\\frac{V_2}{V_1} \\quad & \\text{for } n = 1.0 \\end{cases}"
             ]
         },
         {
@@ -88,7 +89,7 @@ const pageData = {
             {
                 "id": "fluid",
                 "text": "Working fluid",
-                "value": "Ideal-gas air in a piston-cylinder assembly"
+                "value": "Ideal-gas air"
             },
             {
                 "id": "p1",
@@ -233,6 +234,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Curves show how temperature, pressure, and work change with volume for different polytropic indices. **Drag the marked point** on any plot or use the sliders above to see values at different final volumes."
+        // "text": "Curves show how temperature, pressure, and work change with volume for different polytropic indices. **Drag the marked point** on any plot or use the sliders above to see values at different final volumes."
     }
 };

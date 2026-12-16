@@ -111,7 +111,7 @@ const pageData = {
         ]
     },
     "plots": {
-        "aspectRatio": 1.6,
+        "aspectRatio": 1.3,
         "settings": [
             [
                 {
@@ -171,6 +171,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{cond},x}$ change."
+        // "text": "Each panel varies one variable across its full range while the other variables are held at current values. **Drag the marked point** or use the sliders above to see how the graphs and $\\dot{Q}_{\\text{cond},x}$ change."
     }
 };
