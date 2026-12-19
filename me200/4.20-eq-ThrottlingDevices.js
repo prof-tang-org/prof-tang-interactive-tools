@@ -71,7 +71,7 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "fluid",
-                "text": "Working Fluid: R134a",
+                "text": "Working fluid: R134a",
                 "value": ""
             },
             {

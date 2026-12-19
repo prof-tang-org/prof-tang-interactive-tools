@@ -91,7 +91,7 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "fluid_h",
-                "text": "Hot Fluid: R134a",
+                "text": "Hot stream: R134a",
                 "value": ""
             },
             {
@@ -116,7 +116,7 @@ const pageData = {
             },
             {
                 "id": "fluid_c",
-                "text": "Cold Fluid: liquid water",
+                "text": "Cold stream: liquid water",
                 "value": ""
             },
             {

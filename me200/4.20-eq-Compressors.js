@@ -20,7 +20,7 @@ const pageData = {
                 "Steady-state operation",
                 "One-dimensional flow",
                 "Negligible heat transfer",
-                "Negligible changes in kinetic and gravitational potential energies"
+                "Negligible changes in kinetic energy and gravitational potential energy"
             ]
         },
         {
@@ -80,7 +80,7 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "fluid",
-                "text": "Working Fluid: R134a",
+                "text": "Working fluid: R134a",
                 "value": ""
             },
             {

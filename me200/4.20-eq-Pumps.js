@@ -73,7 +73,7 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "fluid",
-                "text": "Working Fluid: liquid water",
+                "text": "Working fluid: liquid water",
                 "value": ""
             },
             {
