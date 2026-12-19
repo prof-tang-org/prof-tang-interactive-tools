@@ -18,12 +18,12 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Incompressible liquid water.",
-                "Constant specific heat.",
-                "Well insulated.",
+                "Incompressible liquid water",
+                "Constant specific heat",
+                "Well insulated",
                 "States 1A and 1B of water A and water B before mixing are in equilibrium, respectively.",
                 "State 2 after mixing is in equilibrium.",
-                "Negligible changes in kinetic energy and gravitational potential energy."
+                "Negligible changes in kinetic energy and gravitational potential energy"
             ]
         },
         {
@@ -248,6 +248,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "The curves for the initial temperatures of water A and B before mixing are shown in the plots to help with the comparison."
+        "text": "The curves for the initial temperatures of water A and B before mixing are shown as green dash-dot lines in the plots to help with the comparison."
     }
 };

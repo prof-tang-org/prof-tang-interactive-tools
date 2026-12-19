@@ -19,8 +19,8 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "Water vapor is cooled in a piston-cylinder assembly at a constant pressure.",
-                "Quasi-equilibrium process.",
-                "Negligible changes in kinetic energy and gravitational potential energy."
+                "Quasi-equilibrium process",
+                "Negligible changes in kinetic energy and gravitational potential energy"
             ]
         },
         {

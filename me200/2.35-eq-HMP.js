@@ -19,11 +19,11 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "An electrical heater is used to heat up a metal piece without heat loss to the surroundings.",
-                "Constant heating power of the heater.",
-                "Incompressible metal piece.",
-                "Infinite thermal conductivity of the metal piece to ensure a uniform temperature throughout the metal piece.",
-                "Constant specific heat of the metal piece.",
-                "Negligible changes in kinetic energy and gravitational potential energy."
+                "Constant heating power of the heater",
+                "Incompressible metal piece",
+                "Infinite thermal conductivity of the metal piece to ensure a uniform temperature throughout the metal piece",
+                "Constant specific heat of the metal piece",
+                "Negligible changes in kinetic energy and gravitational potential energy"
             ]
         },
         {
