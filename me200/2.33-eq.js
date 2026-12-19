@@ -19,7 +19,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Radiation exchange between a small surface and a large surrounding surface, i.e., a large enclosure.",
+                "Radiation exchange between a small surface and a large surrounding surface, i.e., a large enclosure",
                 "Both surfaces are maintained at uniform, constant temperatures."
             ]
         },
