@@ -167,7 +167,7 @@ const pageData = {
                 "value": "spec == 'p' ? (cp * log(T2 / T1) - R / 1000 * log(p2 / p1)) : (cv * log(T2 / T1) + R / 1000 * log(v2 / v1))"
             }
         ],
-        "outputColumns": 1
+        "outputColumns": 3
     },
     "plots": {
         "aspectRatio": 1.3,
@@ -289,6 +289,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Each curve varies a single input while holding the other inputs fixed at their current values. **Drag the marked point** on any plot or use the inputs above to change the current state."
+        // "text": "Each curve varies a single input while holding the other inputs fixed at their current values. **Drag the marked point** on any plot or use the inputs above to change the current state."
     }
 };

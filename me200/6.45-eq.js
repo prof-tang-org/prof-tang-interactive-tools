@@ -29,8 +29,8 @@ const pageData = {
                 { "symbol": "$v$", "definition": "specific volume" },
                 { "symbol": "$p$", "definition": "absolute pressure" },
                 { "symbol": "$k$", "definition": "specific heat ratio, $c_p / c_v$" },
-                { "symbol": "$p_1, v_1$", "definition": "initial pressure and specific volume" },
-                { "symbol": "$p_2, v_2$", "definition": "final pressure and specific volume" }
+                { "symbol": "subscript 1", "definition": "State 1" },
+                { "symbol": "subscript 2", "definition": "State 2" }
             ]
         }
     ],
@@ -106,8 +106,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "p2",
                 "y": "v2",
-                "xLabel": "$p_2 \\text{ [kPa]}$",
-                "yLabel": "$v_2 \\text{ [m³/kg]}$",
+                "xLabel": "$p \\text{ [kPa]}$",
+                "yLabel": "$v \\text{ [m³/kg]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 200,
@@ -127,8 +127,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "v2",
                 "y": "p2",
-                "xLabel": "$v_2 \\text{ [m³/kg]}$",
-                "yLabel": "$p_2 \\text{ [kPa]}$",
+                "xLabel": "$v \\text{ [m³/kg]}$",
+                "yLabel": "$p \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1,
                 "xTickInterval": 0.2,
@@ -144,6 +144,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
+        // "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
     }
 };

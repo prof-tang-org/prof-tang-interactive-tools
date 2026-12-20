@@ -18,7 +18,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Reversible refrigeration cycle working between the given hot and cold reservoirs."
+                "Reversible refrigeration cycle working between the given hot and cold reservoirs"
             ]
         },
         {
@@ -87,6 +87,7 @@ const pageData = {
                 "xMin": 0,
                 "xMax": 300,
                 "xTickInterval": 50,
+                "referenceXRange": [0, 265],
                 "yMin": 0,
                 "yMax": 30,
                 "yTickInterval": 5,
@@ -97,6 +98,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows $\\beta$ vs $T_C$ at the current $T_H$; the gray dashed curves show the envelope across the full $T_H$ range. **Drag the marked point** or use the sliders above to see how $\\beta$ changes."
+        // "text": "The curve shows $\\beta$ vs $T_C$ at the current $T_H$; the gray dashed curves show the envelope across the full $T_H$ range. **Drag the marked point** or use the sliders above to see how $\\beta$ changes."
     }
 };

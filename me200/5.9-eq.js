@@ -18,7 +18,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Reversible power cycle working between the given hot and cold reservoirs."
+                "Reversible power cycle working between the given hot and cold reservoirs"
             ]
         },
         {
@@ -87,6 +87,7 @@ const pageData = {
                 "xMin": 0,
                 "xMax": 2000,
                 "xTickInterval": 250,
+                "referenceXRange": [325, 2000],
                 "yMin": 0,
                 "yMax": 1,
                 "yTickInterval": 0.1,
@@ -97,6 +98,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows $\\eta$ vs $T_H$ at the current $T_C$; the gray dashed curves show the envelope across the full $T_C$ range. **Drag the marked point** or use the sliders above to see how $\\eta$ changes."
+        // "text": "The curve shows $\\eta$ vs $T_H$ at the current $T_C$; the gray dashed curves show the envelope across the full $T_C$ range. **Drag the marked point** or use the sliders above to see how $\\eta$ changes."
     }
 };

@@ -29,8 +29,8 @@ const pageData = {
                 { "symbol": "$T$", "definition": "thermodynamic temperature" },
                 { "symbol": "$v$", "definition": "specific volume" },
                 { "symbol": "$k$", "definition": "specific heat ratio, $c_p / c_v$" },
-                { "symbol": "$T_1, v_1$", "definition": "initial temperature and specific volume" },
-                { "symbol": "$T_2, v_2$", "definition": "final temperature and specific volume" }
+                { "symbol": "subscript 1", "definition": "State 1" },
+                { "symbol": "subscript 2", "definition": "State 2" }
             ]
         }
     ],
@@ -106,8 +106,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "v2",
                 "y": "T2",
-                "xLabel": "$v_2 \\text{ [m³/kg]}$",
-                "yLabel": "$T_2 \\text{ [K]}$",
+                "xLabel": "$v \\text{ [m³/kg]}$",
+                "yLabel": "$T \\text{ [K]}$",
                 "xMin": 0,
                 "xMax": 1,
                 "xTickInterval": 0.2,
@@ -127,8 +127,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "T2",
                 "y": "v2",
-                "xLabel": "$T_2 \\text{ [K]}$",
-                "yLabel": "$v_2 \\text{ [m³/kg]}$",
+                "xLabel": "$T \\text{ [K]}$",
+                "yLabel": "$v \\text{ [m³/kg]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -144,6 +144,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
+        // "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
     }
 };

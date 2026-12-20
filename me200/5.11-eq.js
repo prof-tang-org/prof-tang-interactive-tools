@@ -18,7 +18,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Reversible heat pump cycle working between the given hot and cold reservoirs."
+                "Reversible heat pump cycle working between the given hot and cold reservoirs"
             ]
         },
         {
@@ -87,6 +87,7 @@ const pageData = {
                 "xMin": 300,
                 "xMax": 500,
                 "xTickInterval": 50,
+                "referenceXRange": [335, 500],
                 "yMin": 0,
                 "yMax": 35,
                 "yTickInterval": 5,
@@ -97,6 +98,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows $\\gamma$ vs $T_H$ at the current $T_C$; the gray dashed curves show the envelope across the full $T_C$ range. **Drag the marked point** or use the sliders above to see how $\\gamma$ changes."
+        // "text": "The curve shows $\\gamma$ vs $T_H$ at the current $T_C$; the gray dashed curves show the envelope across the full $T_C$ range. **Drag the marked point** or use the sliders above to see how $\\gamma$ changes."
     }
 };

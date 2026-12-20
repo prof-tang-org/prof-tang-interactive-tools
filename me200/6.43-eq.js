@@ -29,8 +29,8 @@ const pageData = {
                 { "symbol": "$T$", "definition": "thermodynamic temperature" },
                 { "symbol": "$p$", "definition": "absolute pressure" },
                 { "symbol": "$k$", "definition": "specific heat ratio, $c_p / c_v$" },
-                { "symbol": "$T_1, p_1$", "definition": "initial temperature and pressure" },
-                { "symbol": "$T_2, p_2$", "definition": "final temperature and pressure" }
+                { "symbol": "subscript 1", "definition": "State 1" },
+                { "symbol": "subscript 2", "definition": "State 2" }
             ]
         }
     ],
@@ -106,8 +106,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "p2",
                 "y": "T2",
-                "xLabel": "$p_2 \\text{ [kPa]}$",
-                "yLabel": "$T_2 \\text{ [K]}$",
+                "xLabel": "$p \\text{ [kPa]}$",
+                "yLabel": "$T \\text{ [K]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 200,
@@ -127,8 +127,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "T2",
                 "y": "p2",
-                "xLabel": "$T_2 \\text{ [K]}$",
-                "yLabel": "$p_2 \\text{ [kPa]}$",
+                "xLabel": "$T \\text{ [K]}$",
+                "yLabel": "$p \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -144,6 +144,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
+        // "text": "The curve shows the calculated final-state variable vs the specified one for the current initial state and $k$; the black dot marks state 1. **Drag the marked point** or use the sliders above to change the final state."
     }
 };

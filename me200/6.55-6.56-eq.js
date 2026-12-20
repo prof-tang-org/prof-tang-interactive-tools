@@ -17,15 +17,15 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "The open system operates under steady flow conditions with one inlet and one outlet.",
-                "The process is internally reversible.",
-                "Changes in kinetic energy and potential energy are negligible.",
+                "Internally reversible process",
+                "Negligible changes in kinetic energy and gravitational potential energy",
                 "The working fluid behaves as an ideal gas and undergoes a polytropic process."
             ]
         },
         {
             "type": "equations",
             "content": [
-                "\\left(\\frac{\\dot{W}_{cv}}{\\dot{m}}\\right)_{\\text{int. rev.}} = \\int_1^2{vdp} = \\begin{cases} -RT \\ln\\left(\\frac{p_2}{p_1}\\right) & \\text{if } n = 1 \\\\ -\\frac{nRT_1}{n-1}\\left[\\left(\\frac{p_2}{p_1}\\right)^{\\frac{n-1}{n}} - 1\\right] & \\text{if } n \\neq 1 \\end{cases}"
+                "\\left(\\frac{\\dot{W}_{cv}}{\\dot{m}}\\right)_{\\text{int. rev.}} = \\int_1^2{vdp} = \\begin{cases} -RT \\ln\\left(\\frac{p_2}{p_1}\\right) & \\text{for } n = 1 \\\\ -\\frac{nRT_1}{n-1}\\left[\\left(\\frac{p_2}{p_1}\\right)^{\\frac{n-1}{n}} - 1\\right] & \\text{for } n \\neq 1 \\end{cases}"
             ]
         },
         {
@@ -43,7 +43,7 @@ const pageData = {
         {
             "type": "note",
             "text": [
-                "Note: For an ideal gas, a polytropic process with $n = 1$ simplifies to an **isothermal** process ($T_1 = T_2 = T$)"
+                "Note: For an ideal gas, a polytropic process with $n = 1$ simplifies to an isothermal process ($T_1 = T_2 = T$)"
             ]
         }
     ],
@@ -58,22 +58,22 @@ const pageData = {
         "fixedInputs": [
             {
                 "id": "pressure-1",
-                "text": "Inlet Pressure $p_1$ [kPa]",
+                "text": "Inlet pressure $p_1$ [kPa]",
                 "value": 500
             },
             {
                 "id": "temp-1",
-                "text": "Inlet Temperature $T_1$ [K]",
+                "text": "Inlet temperature $T_1$ [K]",
                 "value": 300
             },
             {
                 "id": "molar-mass",
-                "text": "Molar Mass $M$ [kg/kmol]",
+                "text": "Molar mass $M$ [kg/kmol]",
                 "value": 28.97
             },
             {
                 "id": "universal-R",
-                "text": "Universal Gas Constant $\\bar{R}$ [J/(kmol·K)]",
+                "text": "Universal gas constant $\\bar{R}$ [J/(kmol·K)]",
                 "value": 8314
             },
         ],
@@ -81,7 +81,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "polytropic-n",
-                "text": "Polytropic Index $n$",
+                "text": "Polytropic index $n$",
                 "min": 0.5,
                 "max": 2.0,
                 "initialValue": 1.4,
@@ -90,7 +90,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "pressure-2",
-                "text": "Outlet Pressure $p_2$ [kPa]",
+                "text": "Outlet pressure $p_2$ [kPa]",
                 "min": 100,
                 "max": 1000,
                 "initialValue": 200,
@@ -99,31 +99,31 @@ const pageData = {
         ],
         "outputs": [
             {
-                "text": "Gas Constant $R$ [J/(kg·K)]",
+                "text": "Gas constant $R$ [J/(kg·K)]",
                 "id": "gas-constant-R",
                 "type": "calculation",
                 "value": "universal-R / molar-mass"
             },
             {
-                "text": "Inlet Spec. Volume $v_1$ [m³/kg]",
+                "text": "Inlet spec. volume $v_1$ [m³/kg]",
                 "id": "volume-1",
                 "type": "calculation",
                 "value": "(gas-constant-R * temp-1) / (pressure-1 * 1000)"
             },
             {
-                "text": "Outlet Temperature $T_2$ [K]",
+                "text": "Outlet temperature $T_2$ [K]",
                 "id": "temp-2",
                 "type": "calculation",
                 "value": "temp-1 * pow(pressure-2 / pressure-1, (polytropic-n - 1) / polytropic-n)"
             },
             {
-                "text": "Outlet Spec. Volume $v_2$ [m³/kg]",
+                "text": "Outlet spec. volume $v_2$ [m³/kg]",
                 "id": "volume-2",
                 "type": "calculation",
                 "value": "(gas-constant-R * temp-2) / (pressure-2 * 1000)"
             },
             {
-                "text": "Work per Unit Mass $\\frac{\\dot{W}_{cv}}{\\dot{m}}$ [kJ/kg]",
+                "text": "Work per unit mass $\\frac{\\dot{W}_{cv}}{\\dot{m}}$ [kJ/kg]",
                 "id": "specific-work",
                 "type": "calculation",
                 "value": "abs(polytropic-n - 1.0) < 1e-4 ? (-gas-constant-R * temp-1 * log(pressure-2 / pressure-1) / 1000) : (-(polytropic-n * gas-constant-R * temp-1) / (polytropic-n - 1) * (pow(pressure-2 / pressure-1, (polytropic-n - 1) / polytropic-n) - 1) / 1000)"
@@ -141,10 +141,14 @@ const pageData = {
                 "xLabel": "$p_2 \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1000,
+                "referenceXRange": [100, 1000],
                 "yMin": 0,
                 "yMax": 1600,
                 "yTickInterval": 200,
-                "activeLabel": "$n = {polytropic-n}$",
+                "activeLabel": {
+                    "text": "$n = {polytropic-n}$",
+                    "offset": { "x": 0, "y": 7}
+                },
                 "reference": [
                     {
                         "polytropic-n": 0.5,
@@ -163,18 +167,24 @@ const pageData = {
                 "xLabel": "$p_2 \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1000,
+                "referenceXRange": [100, 1000],
                 "yMin": 0,
                 "yMax": 5,
                 "yTickInterval": 1,
-                // "activeLabel": "$n = {polytropic-n}$",
+                "activeLabel": {
+                    "text": "$n = {polytropic-n}$",
+                    "offset": { "x": 0, "y": 7}
+                },
                 "reference": [
                     {
                         "polytropic-n": 0.5,
-                        "text": "$n = 0.5$"
+                        "text": "$n = 0.5$",
+                        "at": { "x": 240, "y": 4 }
                     },
                     {
                         "polytropic-n": 2,
-                        "text": "$n = 2$"
+                        "text": "$n = 2$",
+                        "at": { "x": 90, "y": 0.15}
                     }
                 ]
             },
@@ -185,14 +195,18 @@ const pageData = {
                 "xLabel": "$p_2 \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1000,
+                "referenceXRange": [100, 1000],
                 "yMin": -100,
                 "yMax": 400,
                 "yTickInterval": 100,
-                // "activeLabel": "$n = {polytropic-n}$",
+                "activeLabel": {
+                    "text": "$n = {polytropic-n}$",
+                    "offset": { "x": 0, "y": 3}
+                },
                 "reference": [
                     {
                         "polytropic-n": 0.5,
-                        "text": "$n = 0.5$"
+                        "text": "$n = 0.5$"                        
                     },
                     {
                         "polytropic-n": 2,
@@ -201,6 +215,6 @@ const pageData = {
                 ]
             }
         ],
-        "text": "Drag the dots to analyze the influence of outlet pressure on the outlet state and specific work done under different polytropic modes."
+        // "text": "Drag the dots to analyze the influence of outlet pressure on the outlet state and specific work done under different polytropic modes."
     }
 };
