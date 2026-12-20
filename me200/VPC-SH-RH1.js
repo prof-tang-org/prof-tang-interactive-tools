@@ -18,9 +18,9 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "Steady-state vapor power cycle using water as the working fluid",
-                "Saturated liquid exits the condenser",
+                "Saturated liquid exiting the condenser",
                 "Negligible pressure drops in the steam generator, superheater, reheater, and condenser",
-                "The two turbine stages have the same isentropic efficiency"
+                "The two turbine stages have the same isentropic efficiency."
             ]
         },
         {
@@ -68,12 +68,12 @@ const pageData = {
         },
         "inputs": [
             {
-                "text": "Working Fluid: Water"
+                "text": "Working fluid: water"
             },
             {
                 "type": "slider",
                 "id": "T_boil",
-                "text": "Boiling Temperature, $T_{\\text{boil}}$ [°C]",
+                "text": "Boiling temperature, $T_{\\text{boil}}$ [°C]",
                 "min": 200,
                 "max": 350,
                 "initialValue": 300,
@@ -82,7 +82,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T_cond",
-                "text": "Condensation Temperature, $T_{\\text{cond}}$ [°C]",
+                "text": "Condensation temperature, $T_{\\text{cond}}$ [°C]",
                 "min": 40,
                 "max": 100,
                 "initialValue": 50,
@@ -91,7 +91,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T1",
-                "text": "State 1 Temperature, $T_1$ [°C]",
+                "text": "State 1 temperature, $T_1$ [°C]",
                 "min": 400,
                 "max": 500,
                 "initialValue": 450,
@@ -100,7 +100,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T3",
-                "text": "State 3 Temperature, $T_3$ [°C]",
+                "text": "State 3 temperature, $T_3$ [°C]",
                 "min": 400,
                 "max": 500,
                 "initialValue": 420,
@@ -109,7 +109,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "p_reheat",
-                "text": "Reheat Pressure, $p_{\\text{reheat}}$ [kPa]",
+                "text": "Reheat pressure, $p_{\\text{reheat}}$ [kPa]",
                 "min": 120,
                 "max": 1500,
                 "initialValue": 800,
@@ -118,7 +118,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "eta_t",
-                "text": "Turbine Isentropic Efficiency, $\\eta_t$ [-]",
+                "text": "Turbine isentropic efficiency, $\\eta_t$ [-]",
                 "min": 0.6,
                 "max": 1,
                 "initialValue": 0.85,
@@ -127,7 +127,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "eta_p",
-                "text": "Pump Isentropic Efficiency, $\\eta_p$ [-]",
+                "text": "Pump isentropic efficiency, $\\eta_p$ [-]",
                 "min": 0.6,
                 "max": 1,
                 "initialValue": 0.8,
@@ -137,47 +137,47 @@ const pageData = {
         "outputs": [
             {
                 "id": "q_in",
-                "text": "Specific Heat Added, $q_{\\text{in}}$ [kJ/kg]",
+                "text": "Specific heat added, $q_{\\text{in}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "q_out",
-                "text": "Specific Heat Rejected, $q_{\\text{out}}$ [kJ/kg]",
+                "text": "Specific heat rejected, $q_{\\text{out}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "w_t",
-                "text": "Specific Turbine Work, $w_t$ [kJ/kg]",
+                "text": "Specific turbine work, $w_t$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "w_p",
-                "text": "Specific Pump Work, $w_p$ [kJ/kg]",
+                "text": "Specific pump work, $w_p$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "w_net",
-                "text": "Specific Net Work, $w_{\\text{net}}$ [kJ/kg]",
+                "text": "Specific net work, $w_{\\text{net}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "eta",
-                "text": "Thermal Efficiency, $\\eta$ [-]",
+                "text": "Thermal efficiency, $\\eta$ [-]",
                 "decimals": 2
             },
             {
                 "id": "p_1",
-                "text": "Boiler Pressure, $p_1$ [kPa]",
+                "text": "Boiler pressure, $p_1$ [kPa]",
                 "decimals": 3
             },
             {
                 "id": "p_reheat",
-                "text": "Reheat Pressure, $p_{\\text{reheat}}$ [kPa]",
+                "text": "Reheat pressure, $p_{\\text{reheat}}$ [kPa]",
                 "decimals": 3
             },
             {
                 "id": "p_5",
-                "text": "Condenser Pressure, $p_5$ [kPa]",
+                "text": "Condenser pressure, $p_5$ [kPa]",
                 "decimals": 3
             },
             // {
@@ -187,12 +187,12 @@ const pageData = {
             // },
             {
                 "id": "T_2",
-                "text": "State 2 Temperature, $T_2$ [°C]",
+                "text": "State 2 temperature, $T_2$ [°C]",
                 "decimals": 2
             },
             {
                 "id": "T_4",
-                "text": "State 4 Temperature, $T_4$ [°C]",
+                "text": "State 4 temperature, $T_4$ [°C]",
                 "decimals": 2
             }
         ],
@@ -200,6 +200,7 @@ const pageData = {
     },
     "plots": {
         "aspectRatio": 1.5,
+        "dataPoints": 10,
         "settings": [
             [
                 {
@@ -413,6 +414,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Water properties are calculated using CoolProp."
+        "text": "CoolProp is used to evaluate the water properties."
     }
 };

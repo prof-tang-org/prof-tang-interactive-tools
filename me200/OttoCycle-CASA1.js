@@ -17,7 +17,7 @@ const pageData = {
         {
             "type": "assumptions",
             "content": [
-                "Cold-air-standard analysis: air is an ideal gas with constant specific heats at room temperature",
+                "Cold-air-standard analysis: air is an ideal gas with constant specific heats at room temperature.",
                 // "Air molecular weight is 28.97 kg/kmol, with $c_v = 0.718$ kJ/(kg·K) and $k = 1.4$",
                 // "State 1 to 2 and state 3 to 4 are isentropic; state 2 to 3 and state 4 to 1 are isochoric",
                 // "$T_1 = 300$ K and $p_1 = 100$ kPa are fixed"
@@ -41,12 +41,11 @@ const pageData = {
                 { "symbol": "$\\gamma$", "definition": "compression ratio" },
                 { "symbol": "$V$", "definition": "volume" },
                 { "symbol": "$v$", "definition": "specific volume" },
-                { "symbol": "$T$", "definition": "temperature" },
-                { "symbol": "$p$", "definition": "pressure" },
+                { "symbol": "$T$", "definition": "thermodynamic temperature" },
+                { "symbol": "$p$", "definition": "absolute pressure" },
+                {"symbol": "$k$", "definition": "specific heat ratio" },
                 { "symbol": "$u$", "definition": "specific internal energy" },
                 { "symbol": "$c_v$", "definition": "constant-volume specific heat" },
-
-                // { "symbol": "$s$", "definition": "specific entropy relative to state 1" },
                 { "symbol": "$Q_{\\text{in}}$", "definition": "heat added" },
                 { "symbol": "$q_{\\text{in}}$", "definition": "specific heat added" },
                 { "symbol": "$Q_{\\text{out}}$", "definition": "heat rejected" },
@@ -73,21 +72,21 @@ const pageData = {
                 "text": "Working fluid: ideal-gas air"
             },
             {
-                "text": "$T_1 = 300$ [K]"
+                "text": "Temperature of State 1, $T_1 = 300$ [K]"
             },
              {
-                "text": "$p_1 = 100$ [kPa]"
+                "text": "Pressure of State 1, $p_1 = 100$ [kPa]"
             },
             {
-                "text": "$c_v = 0.718$ [kJ/(kg·K)]"
+                "text": "Constant-volume specific heat, $c_v = 0.718$ [kJ/(kg·K)]"
             }, 
             {
-                "text": "$k = 1.4$ [-]"
+                "text": "Specific heat ratio, $k = 1.4$ [-]"
             },                      
             {
                 "type": "slider",
                 "id": "gama",
-                "text": "Compression Ratio, $\\gamma = v_1/v_2$ [-]",
+                "text": "Compression ratio, $\\gamma = v_1/v_2$ [-]",
                 "min": 5,
                 "max": 20,
                 "initialValue": 10,
@@ -96,7 +95,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T_3",
-                "text": "Maximum Temperature, $T_3$ [K]",
+                "text": "Maximum temperature, $T_3$ [K]",
                 "min": 1500,
                 "max": 2500,
                 "initialValue": 2000,
@@ -106,17 +105,17 @@ const pageData = {
         "outputs": [
             {
                 "id": "eta",
-                "text": "Thermal Efficiency, $\\eta_{\\text{th}}$ [-]",
+                "text": "Thermal efficiency, $\\eta_{\\text{th}}$ [-]",
                 "decimals": 3
             },
             {
                 "id": "w_net",
-                "text": "Specific Net Work Output, $w_{\\text{net}}$ [kJ/kg]",
+                "text": "Specific net work output, $w_{\\text{net}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "mep",
-                "text": "Mean Effective Pressure, $\\text{mep}$ [kPa]",
+                "text": "Mean effective pressure, $\\text{mep}$ [kPa]",
                 "decimals": 3
             }
         ],
@@ -244,6 +243,7 @@ const pageData = {
                     "xMin": 2,
                     "xMax": 22,
                     "xTickInterval": 2,
+                    "referenceXRange": [5, 20],
                     "yMin": 0,
                     "yMax": 1000,
                     "yTickInterval": 200,
@@ -277,6 +277,7 @@ const pageData = {
                     "xMin": 2,
                     "xMax": 22,
                     "xTickInterval": 2,
+                    "referenceXRange": [5, 20],
                     "yMin": 0,
                     "yMax": 1200,
                     "yTickInterval": 200,

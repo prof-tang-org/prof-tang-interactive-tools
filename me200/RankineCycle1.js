@@ -18,9 +18,9 @@ const pageData = {
             "type": "assumptions",
             "content": [
                 "Steady-state Rankine cycle using water as the working fluid",
-                "Saturated vapor exits the boiler and saturated liquid exits the condenser",
+                "Saturated vapor exits the boiler and saturated liquid exits the condenser.",
                 "Negligible pressure drops in the boiler and condenser",
-                "The turbine and pump operate isentropically"
+                "The turbine and pump operate isentropically."
             ]
         },
         {
@@ -65,12 +65,12 @@ const pageData = {
         },
         "inputs": [
             {
-                "text": "Working Fluid: Water"
+                "text": "Working fluid: water"
             },
             {
                 "type": "slider",
                 "id": "T_boil",
-                "text": "Boiling Temperature, $T_{\\text{boil}}$ [°C]",
+                "text": "Boiling temperature, $T_{\\text{boil}}$ [°C]",
                 "min": 200,
                 "max": 350,
                 "initialValue": 300,
@@ -79,7 +79,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T_cond",
-                "text": "Condensation Temperature, $T_{\\text{cond}}$ [°C]",
+                "text": "Condensation temperature, $T_{\\text{cond}}$ [°C]",
                 "min": 40,
                 "max": 100,
                 "initialValue": 50,
@@ -89,42 +89,42 @@ const pageData = {
         "outputs": [
             {
                 "id": "q_in",
-                "text": "Specific Heat Added, $q_{\\text{in}}$ [kJ/kg]",
+                "text": "Specific heat added, $q_{\\text{in}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "q_out",
-                "text": "Specific Heat Rejected, $q_{\\text{out}}$ [kJ/kg]",
+                "text": "Specific heat rejected, $q_{\\text{out}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "w_t",
-                "text": "Specific Turbine Work, $w_t$ [kJ/kg]",
+                "text": "Specific turbine work, $w_t$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "w_p",
-                "text": "Specific Pump Work, $w_p$ [kJ/kg]",
+                "text": "Specific pump work, $w_p$ [kJ/kg]",
                 "decimals": 2
             },
             {
                 "id": "w_net",
-                "text": "Specific Net Work, $w_{\\text{net}}$ [kJ/kg]",
+                "text": "Specific net work, $w_{\\text{net}}$ [kJ/kg]",
                 "decimals": 3
             },
             {
                 "id": "eta",
-                "text": "Thermal Efficiency, $\\eta$ [-]",
+                "text": "Thermal efficiency, $\\eta$ [-]",
                 "decimals": 2
             },
             {
                 "id": "p_1",
-                "text": "Boiler Pressure, $p_1$ [kPa]",
+                "text": "Boiler pressure, $p_1$ [kPa]",
                 "decimals": 3
             },
             {
                 "id": "p_2",
-                "text": "Condenser Pressure, $p_2$ [kPa]",
+                "text": "Condenser pressure, $p_2$ [kPa]",
                 "decimals": 3
             },
             // {
@@ -134,7 +134,7 @@ const pageData = {
             // },
             {
                 "id": "x_2",
-                "text": "Turbine Exit Quality, $x_2$ [-]",
+                "text": "Turbine exit quality, $x_2$ [-]",
                 "decimals": 2
             }
         ],
@@ -142,6 +142,7 @@ const pageData = {
     },
     "plots": {
         "aspectRatio": 1.5,
+        "dataPoints": 10,
         "settings": [
             [
                 {
@@ -304,6 +305,6 @@ const pageData = {
                 }
             ]
         ],
-        "text": "Water properties are calculated using CoolProp."
+        "text": "CoolProp is used to evaluate the water properties."
     }
 };

@@ -29,7 +29,7 @@ const pageData = {
                 "q_{\\text{in}} = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{m}} = h_1 - h_4",
                 "q_{\\text{out}} = \\frac{\\dot{Q}_{\\text{out}}}{\\dot{m}} = h_2 - h_3",
                 "w_{\\text{cp}} = \\frac{\\dot{W}_{\\text{cp}}}{\\dot{m}} = h_2 - h_1",
-                "\\text{COP}_R = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{W}_{\\text{cp}}} = \\frac{\\dot{Q}_{\\text{in}}/\\dot{m}}{\\dot{W}_{\\text{cp}}/\\dot{m}} = \\frac{h_1 - h_4}{h_2 - h_1}"
+                "\\beta = \\frac{\\dot{Q}_{\\text{in}}}{\\dot{W}_{\\text{cp}}} = \\frac{\\dot{Q}_{\\text{in}}/\\dot{m}}{\\dot{W}_{\\text{cp}}/\\dot{m}} = \\frac{h_1 - h_4}{h_2 - h_1}"
             ]
         },
         {
@@ -68,7 +68,7 @@ const pageData = {
                     "definition": "specific compressor work input"
                 },
                 {
-                    "symbol": "$\\text{COP}_R$",
+                    "symbol": "$\\beta$",
                     "definition": "refrigeration coefficient of performance"
                 }
             ]
@@ -113,7 +113,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T_evap",
-                "text": "Evaporator Temp, $T_1 = T_{\\text{evap}}$ [°C]",
+                "text": "Evaporator temp, $T_1 = T_{\\text{evap}}$ [°C]",
                 "min": -20,
                 "max": 15,
                 "initialValue": 10,
@@ -122,7 +122,7 @@ const pageData = {
             {
                 "type": "slider",
                 "id": "T_cond",
-                "text": "Condenser Temp, $T_3 = T_{\\text{cond}}$ [°C]",
+                "text": "Condenser temp, $T_3 = T_{\\text{cond}}$ [°C]",
                 "min": 30,
                 "max": 55,
                 "initialValue": 45,
@@ -132,37 +132,37 @@ const pageData = {
         "outputs": [
             {
                 "id": "q_in",
-                "text": "Specific Refrigeration Cooling Capacity, $q_{\\text{in}}$ [kJ/kg]",
+                "text": "Specific refrigeration cooling capacity, $q_{\\text{in}}$ [kJ/kg]",
                 "decimals": 2
             },
             {
                 "id": "q_out",
-                "text": "Specific Condenser Heat Rejection, $q_{\\text{out}}$ [kJ/kg]",
+                "text": "Specific condenser heat rejection, $q_{\\text{out}}$ [kJ/kg]",
                 "decimals": 2
             },
             {
                 "id": "w_cp",
-                "text": "Specific Compressor Work, $w_{\\text{cp}}$ [kJ/kg]",
+                "text": "Specific compressor work, $w_{\\text{cp}}$ [kJ/kg]",
                 "decimals": 2
             },
             {
                 "id": "cop",
-                "text": "Ref. Coefficient of Performance, $\\text{COP}_R$ [-]",
+                "text": "Ref. coefficient of performance, $\\beta$ [-]",
                 "decimals": 2
             },
             {
                 "id": "P1_kPa",
-                "text": "Evaporator Pressure, $P_1$ [kPa]",
+                "text": "Evaporator pressure, $P_1$ [kPa]",
                 "decimals": 2
             },
             {
                 "id": "P2_kPa",
-                "text": "Condenser Pressure, $P_2$ [kPa]",
+                "text": "Condenser pressure, $P_2$ [kPa]",
                 "decimals": 3
             },
             {
                 "id": "p_ratio",
-                "text": "Pressure Ratio, $P_2 / P_1$ [-]",
+                "text": "Pressure ratio, $P_2 / P_1$ [-]",
                 "decimals": 2
             },
             // {
@@ -172,7 +172,7 @@ const pageData = {
             // },
             {
                 "id": "x4",
-                "text": "Evaporator Inlet Quality, $x_4$ [-]",
+                "text": "Evaporator inlet quality, $x_4$ [-]",
                 "decimals": 3
             }
         ],
@@ -180,6 +180,7 @@ const pageData = {
     },
     "plots": {
         "aspectRatio": 1.5,
+        "dataPoints": 20,
         // Each inner array is a row; each object in that row is a separate plot.
         // This page has T-s and p-h side by side, then T-h on the next row.
         // Axis labels, bounds, ticks, and log scaling belong to the plot object.
@@ -443,10 +444,11 @@ const pageData = {
                     "x": "T_evap",
                     "y": "cop",
                     "xLabel": "$T_{evap} \\text{ [°C]}$",
-                    "yLabel": "$COP_R \\text{ [-]}$",
+                    "yLabel": "$\\beta \\text{ [-]}$",
                     "xMin": -25,
                     "xMax": 20,
                     "xTickInterval": 5,
+                    "referenceXRange": [-20, 15],
                     "yMin": 0,
                     "yMax": 20,
                     "yTickInterval": 5,
@@ -461,6 +463,5 @@ const pageData = {
                 }
             ],
         ],
-        "text": "All properties used in this simulation come from the CoolProp database."
-    }
+        "text": "CoolProp is used to evaluate the properties of refrigerants involved in this simulation."     }
 };
