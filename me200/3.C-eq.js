@@ -94,8 +94,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "p2",
                 "y": "T2",
-                "xLabel": "$p_2 \\text{ [kPa]}$",
-                "yLabel": "$T_2 \\text{ [K]}$",
+                "xLabel": "$p \\text{ [kPa]}$",
+                "yLabel": "$T \\text{ [K]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -104,9 +104,9 @@ const pageData = {
                 "yTickInterval": "T1 * 1000 / p1 < 2000 ? 250 : 1000",
                 "points": [["p1", "T1"], ["p2", "T2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             },
@@ -115,8 +115,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "T2",
                 "y": "p2",
-                "xLabel": "$T_2 \\text{ [K]}$",
-                "yLabel": "$p_2 \\text{ [kPa]}$",
+                "xLabel": "$T \\text{ [K]}$",
+                "yLabel": "$p \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -125,9 +125,9 @@ const pageData = {
                 "yTickInterval": "p1 * 1000 / T1 < 500 ? 100 : 500",
                 "points": [["T1", "p1"], ["T2", "p2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             }

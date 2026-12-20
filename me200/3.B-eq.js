@@ -94,8 +94,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "V2",
                 "y": "T2",
-                "xLabel": "$V_2 \\text{ [m³]}$",
-                "yLabel": "$T_2 \\text{ [K]}$",
+                "xLabel": "$V \\text{ [m³]}$",
+                "yLabel": "$T \\text{ [K]}$",
                 "xMin": 0,
                 "xMax": 1,
                 "xTickInterval": 0.1,
@@ -104,9 +104,9 @@ const pageData = {
                 "yTickInterval": "T1 * 1 / V1 < 2000 ? 250 : 1000",
                 "points": [["V1", "T1"], ["V2", "T2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             },
@@ -115,8 +115,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "T2",
                 "y": "V2",
-                "xLabel": "$T_2 \\text{ [K]}$",
-                "yLabel": "$V_2 \\text{ [m³]}$",
+                "xLabel": "$T \\text{ [K]}$",
+                "yLabel": "$V \\text{ [m³]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -125,9 +125,9 @@ const pageData = {
                 "yTickInterval": "V1 * 1000 / T1 < 0.5 ? 0.1 : 0.5",
                 "points": [["T1", "V1"], ["T2", "V2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             }

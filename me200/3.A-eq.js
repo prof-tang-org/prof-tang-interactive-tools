@@ -94,8 +94,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "p2",
                 "y": "V2",
-                "xLabel": "$p_2 \\text{ [kPa]}$",
-                "yLabel": "$V_2 \\text{ [m³]}$",
+                "xLabel": "$p \\text{ [kPa]}$",
+                "yLabel": "$V \\text{ [m³]}$",
                 "xMin": 0,
                 "xMax": 1000,
                 "xTickInterval": 100,
@@ -104,9 +104,9 @@ const pageData = {
                 "yTickInterval": [0.2, 2],
                 "points": [["p1", "V1"], ["p2", "V2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             },
@@ -115,8 +115,8 @@ const pageData = {
                 "mode": "standard",
                 "x": "V2",
                 "y": "p2",
-                "xLabel": "$V_2 \\text{ [m³]}$",
-                "yLabel": "$p_2 \\text{ [kPa]}$",
+                "xLabel": "$V \\text{ [m³]}$",
+                "yLabel": "$p \\text{ [kPa]}$",
                 "xMin": 0,
                 "xMax": 1,
                 "xTickInterval": 0.1,
@@ -125,9 +125,9 @@ const pageData = {
                 "yTickInterval": [200, 2000],
                 "points": [["V1", "p1"], ["V2", "p2"]],
                 "showLines": false,
-                "pointColors": ["#9ca3af", "transparent"],
+                "pointColors": ["#111", "transparent"],
                 "pointLabels": [
-                    { "text": "State 1", "location": "top", "color": "#9ca3af" },
+                    { "text": "State 1", "location": "top", "color": "#111" },
                     { "text": "State 2", "location": "top", "color": "#0075ff" }
                 ]
             }
